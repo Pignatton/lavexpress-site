@@ -6,7 +6,9 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { VIGENCIA, avulso, reais } from "@/lib/precos";
+import { avulso, reais } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -28,9 +30,6 @@ export const metadata: Metadata = {
         "Lavagem e secagem de edredons e cobertores em Jardim Camburi, Vitória (ES). Solteiro, casal, queen e king. Orçamento no WhatsApp antes de fechar.",
 };
 
-const SOLTEIRO = avulso("edredom-solteiro");
-const CASAL = avulso("edredom-casal");
-const QUEEN_KING = avulso("edredom-queen-king");
 
 function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
     return (
@@ -57,6 +56,10 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function EdredonsPage() {
+    const precos = precosAgora();
+    const SOLTEIRO = avulso(precos, "edredom-solteiro");
+    const CASAL = avulso(precos, "edredom-casal");
+    const QUEEN_KING = avulso(precos, "edredom-queen-king");
     const waAgendar = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
         text:
@@ -72,6 +75,7 @@ export default function EdredonsPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
@@ -207,7 +211,7 @@ export default function EdredonsPage() {
                                 </div>
 
                                 <p className="mt-4 text-xs text-slate-500">
-                                    Edredom solteiro R$ {reais(SOLTEIRO.valor)}, casal R$ {reais(CASAL.valor)}, queen e king R$ {reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. {VIGENCIA.aviso}
+                                    Edredom solteiro R$ {reais(SOLTEIRO.valor)}, casal R$ {reais(CASAL.valor)}, queen e king R$ {reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. {precos.aviso}
                                 </p>
                             </div>
 
@@ -457,7 +461,7 @@ export default function EdredonsPage() {
                                 },
                                 {
                                     q: "Qual o valor?",
-                                    a: `Solteiro R$ ${reais(SOLTEIRO.valor)}, casal R$ ${reais(CASAL.valor)}, queen e king R$ ${reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. ${VIGENCIA.aviso}`,
+                                    a: `Solteiro R$ ${reais(SOLTEIRO.valor)}, casal R$ ${reais(CASAL.valor)}, queen e king R$ ${reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. ${precos.aviso}`,
                                 },
                             ].map((item) => (
                                 <Card key={item.q} className="p-6 rounded-2xl border-slate-100 bg-slate-50/50">

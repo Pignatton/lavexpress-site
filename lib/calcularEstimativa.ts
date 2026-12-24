@@ -1,16 +1,13 @@
-import { AVULSOS, type Avulso } from "@/lib/precos";
-
-/** Itens do simulador: a tabela de avulsos inteira, sem preço próprio aqui. */
-export const ITEMS: readonly Avulso[] = AVULSOS;
+import type { Avulso, Precos } from "@/lib/precos";
 
 /** "Blazer" existe em dois serviços: na lista enviada ao WhatsApp, o de passar precisa dizer que é só passar. */
 export function nomeCompleto(item: Avulso): string {
     return item.grupo === "Somente passar" ? `${item.nome} (só passar)` : item.nome;
 }
 
-export function calcularTotal(items: { [key: string]: number }): number {
+export function calcularTotal(precos: Precos, items: { [key: string]: number }): number {
     return Object.entries(items).reduce((total, [id, quantity]) => {
-        const item = ITEMS.find((i) => i.id === id);
+        const item = precos.avulsos.find((i) => i.id === id);
         return total + (item ? item.valor * quantity : 0);
     }, 0);
 }

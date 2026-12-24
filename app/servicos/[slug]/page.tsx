@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SERVICES_DETAILS } from "@/lib/catalogo";
-import { VIGENCIA, avulso, reais, type IdAvulso } from "@/lib/precos";
+import { avulso, reais, type IdAvulso } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -145,6 +147,7 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
 }
 
 export default async function ServicePage({ params }: Props) {
+    const precos = precosAgora();
     const { slug } = await params;
     const service = SERVICES_DETAILS[slug];
 
@@ -164,6 +167,7 @@ export default async function ServicePage({ params }: Props) {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* Hero */}
@@ -208,7 +212,7 @@ export default async function ServicePage({ params }: Props) {
                                 {PRECOS_DO_SERVICO[slug] && (
                                     <div className="mb-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                                         <ul className="space-y-2">
-                                            {PRECOS_DO_SERVICO[slug].map(avulso).map((a) => (
+                                            {PRECOS_DO_SERVICO[slug].map((id) => avulso(precos, id)).map((a) => (
                                                 <li key={a.id} className="flex items-baseline justify-between gap-4">
                                                     <span className="font-semibold text-slate-800">
                                                         {a.nome}
@@ -221,7 +225,7 @@ export default async function ServicePage({ params }: Props) {
                                                 </li>
                                             ))}
                                         </ul>
-                                        <p className="mt-3 text-xs text-slate-500">{VIGENCIA.aviso}</p>
+                                        <p className="mt-3 text-xs text-slate-500">{precos.aviso}</p>
                                     </div>
                                 )}
 

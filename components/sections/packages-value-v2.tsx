@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { PACOTES, VIGENCIA, melhorFaixa, reais } from "@/lib/precos";
+import { melhorFaixa, reais, type Precos } from "@/lib/precos";
 import { motion, useReducedMotion } from "framer-motion";
 import {
     ArrowRight,
@@ -22,12 +22,12 @@ import Link from "next/link";
 type Mode = "pacotes" | "avulso" | "emcasa";
 
 type Props = {
+    precos: Precos;
     ratingFallback?: number;
     totalFallback?: number;
 };
 
 /** Menor valor por peça, sempre exibido com a faixa em que ele vale. */
-const MELHOR = melhorFaixa(PACOTES.lavarSecar);
 
 function StarsRow({ value }: { value: number }) {
     return (
@@ -47,10 +47,12 @@ type ReviewsApi = {
 };
 
 export function PackagesValueV2({
+    precos,
     ratingFallback = LAVEXPRESS.google.rating,
     totalFallback = LAVEXPRESS.google.reviews,
 }: Props) {
     const reduceMotion = useReducedMotion();
+    const MELHOR = melhorFaixa(precos.pacotes.lavarSecar);
     const priceLabel = `R$ ${reais(MELHOR.porPeca)}`;
 
     const [mode, setMode] = React.useState<Mode>("pacotes");
@@ -339,7 +341,7 @@ export function PackagesValueV2({
                                     Pacote = melhor custo por peça + rotina no eixo
                                 </div>
                                 <div className="mt-2 text-sm text-slate-600">
-                                    A partir de <span className="font-extrabold text-emerald-600">{priceLabel} por peça</span> no pacote lavar e secar de {MELHOR.pecas} peças. {VIGENCIA.aviso}
+                                    A partir de <span className="font-extrabold text-emerald-600">{priceLabel} por peça</span> no pacote lavar e secar de {MELHOR.pecas} peças. {precos.aviso}
                                 </div>
                             </div>
 

@@ -1,25 +1,32 @@
 /**
- * TABELA DE PREÇOS 2027 — FONTE ÚNICA DO SITE.
+ * TABELA DE PREÇOS — FONTE ÚNICA DO SITE, COM VIRADA AUTOMÁTICA.
  *
- * Origem: catálogos MASTER 2027 homologados pelo dono em 22/12/2026
- * (`precos_2027.json`). Vigência definida pelo dono em 24/12/2026: 04/01/2027.
+ * As duas tabelas moram aqui e o relógio decide qual aparece:
+ *   até 29/12/2026            → tabela 2026, sem anúncio (fase "atual")
+ *   de 30/12/2026 às 0h       → tabela 2026, com aviso da nova (fase "aviso")
+ *   de 04/01/2027 às 9h       → tabela 2027 (fase "nova")
+ * Horário de Brasília (UTC-3, sem horário de verão). Ver lib/precos-agora.ts.
  *
- * Nenhuma página escreve preço à mão: tudo sai daqui. Para mudar um preço,
- * mude APENAS este arquivo e rode `npm test` (tests/precos-2027.test.ts
- * confere os valores contra a cópia da fonte homologada e procura preço
- * escrito à mão nas páginas).
+ * Origem de 2027: catálogos MASTER homologados pelo dono em 22/12/2026.
+ * Origem de 2026: pacotes, tabela publicada no site; avulsos, tabela da loja de 03/11/2026.
+ * Vigência decidida pelo dono em 24/12/2026.
  *
- * Item que não está no MASTER não tem preço no site: fica "sob consulta".
+ * Nenhuma página escreve preço à mão. Para mudar um preço, mude APENAS este
+ * arquivo e rode `npm test`. Item fora do MASTER não tem preço no site.
  */
 
-export const VIGENCIA = {
-    /** ISO, para dados estruturados. */
-    inicio: "2027-01-04",
-    /** Frase que acompanha toda exibição de preço. Continua verdadeira depois da data. */
-    aviso: "Preços válidos a partir de 04/01/2027.",
-    /** Para clientes com pacote já contratado. */
-    contratados: "Pacotes já contratados seguem nas condições da contratação.",
-} as const;
+export type Fase = "atual" | "aviso" | "nova";
+export type Instantes = { aviso: string; inicio: string };
+
+export const INSTANTES: Instantes = {
+    aviso: "2026-12-30T00:00:00-03:00",
+    inicio: "2027-01-04T09:00:00-03:00",
+};
+
+export function faseEm(agora: number, instantes: Instantes = INSTANTES): Fase {
+    if (agora >= Date.parse(instantes.inicio)) return "nova";
+    return agora >= Date.parse(instantes.aviso) ? "aviso" : "atual";
+}
 
 export type Pacote = { pecas: number; valor: number; porPeca: number };
 
@@ -30,7 +37,9 @@ const faixa = (pecas: number, valor: number): Pacote => ({
     porPeca: Math.round((valor / pecas + Number.EPSILON) * 100) / 100,
 });
 
-export const PACOTES = {
+export type Pacotes = { lavarSecar: Pacote[]; lavarSecarPassar: Pacote[]; passar: Pacote[] };
+
+const PACOTES_2027: Pacotes = {
     lavarSecar: [
         faixa(60, 425), faixa(80, 500), faixa(120, 685), faixa(160, 850),
         faixa(215, 1100), faixa(245, 1240), faixa(280, 1390), faixa(360, 1690),
@@ -40,6 +49,18 @@ export const PACOTES = {
         faixa(160, 1030), faixa(200, 1215), faixa(240, 1345), faixa(320, 1645),
     ],
     passar: [faixa(40, 375), faixa(60, 455), faixa(90, 595), faixa(120, 745)],
+};
+
+const PACOTES_2026: Pacotes = {
+    lavarSecar: [
+        faixa(60, 365), faixa(80, 430), faixa(120, 590), faixa(160, 730),
+        faixa(215, 945), faixa(245, 1065), faixa(280, 1195), faixa(360, 1450),
+    ],
+    lavarSecarPassar: [
+        faixa(40, 360), faixa(60, 435), faixa(90, 570), faixa(120, 710),
+        faixa(160, 885), faixa(200, 1045), faixa(240, 1155), faixa(320, 1410),
+    ],
+    passar: [faixa(40, 320), faixa(60, 390), faixa(90, 510), faixa(120, 640)],
 };
 
 /** A faixa de menor valor por peça. Exibir sempre junto da quantidade de peças. */
@@ -58,7 +79,7 @@ export type Avulso = {
     detalhe?: string;
 };
 
-export const AVULSOS = [
+const AVULSOS_2027 = [
     { id: "cesto", nome: "Cesto lavar + secar", valor: 65, grupo: "Dia a dia e sociais", detalhe: "em média, 14 a 20 peças do dia a dia, conforme o volume; passadoria à parte" },
     { id: "camisa-social", nome: "Camisa social", valor: 18, grupo: "Dia a dia e sociais" },
     { id: "calca-jeans", nome: "Calça jeans", valor: 18, grupo: "Dia a dia e sociais" },
@@ -80,14 +101,73 @@ export const AVULSOS = [
     { id: "passar-blazer", nome: "Blazer", valor: 25, grupo: "Somente passar" },
 ] as const satisfies readonly Avulso[];
 
-export type IdAvulso = (typeof AVULSOS)[number]["id"];
+export type IdAvulso = (typeof AVULSOS_2027)[number]["id"];
+
+/** Mesmos itens de 2027 com o valor praticado em 2026. */
+const VALOR_2026: Record<IdAvulso, number> = {
+    cesto: 55, "camisa-social": 18, "calca-jeans": 15, blazer: 35, terno: 48,
+    "vestido-simples": 45, "vestido-festa": 90, lencol: 15,
+    "edredom-solteiro": 45, "edredom-casal": 50, "edredom-queen-king": 55,
+    cortina: 55, "cortina-dupla": 75, tenis: 50,
+    jaqueta: 60, "jaqueta-couro": 75, sobretudo: 70,
+    "passar-malha": 8, "passar-blazer": 20,
+};
+const AVULSOS_2026: Avulso[] = AVULSOS_2027.map((a) => ({ ...a, valor: VALOR_2026[a.id] }));
 
 export const GRUPOS_AVULSOS: GrupoAvulso[] = [
     "Dia a dia e sociais", "Cama e casa", "Calçados e casacos", "Somente passar",
 ];
 
-export function avulso(id: IdAvulso): Avulso {
-    return AVULSOS.find((a) => a.id === id) as Avulso;
+export type Precos = {
+    ano: 2026 | 2027;
+    fase: Fase;
+    pacotes: Pacotes;
+    avulsos: Avulso[];
+    /** Frase que acompanha toda exibição de preço. */
+    aviso: string;
+    /** Versão curta, para o texto enviado ao WhatsApp. */
+    avisoCurto: string;
+    /** Para clientes com pacote já contratado. */
+    contratados: string;
+    /** Só na fase "aviso": a tabela que ainda vai começar. */
+    proxima?: Precos;
+};
+
+const NOVA: Precos = {
+    ano: 2027,
+    fase: "nova",
+    pacotes: PACOTES_2027,
+    avulsos: [...AVULSOS_2027],
+    aviso: "Preços válidos a partir de 04/01/2027.",
+    avisoCurto: "preços válidos a partir de 04/01/2027",
+    contratados: "Pacotes já contratados seguem nas condições da contratação.",
+};
+
+const ATUAL: Precos = {
+    ano: 2026,
+    fase: "atual",
+    pacotes: PACOTES_2026,
+    avulsos: AVULSOS_2026,
+    aviso: "Preços vigentes em 2026.",
+    avisoCurto: "preços de 2026",
+    contratados: "",
+};
+
+const AVISO: Precos = {
+    ...ATUAL,
+    fase: "aviso",
+    aviso: "Preços válidos até 03/01/2027. A nova tabela vale a partir de 04/01/2027, às 9h.",
+    avisoCurto: "preços válidos até 03/01/2027",
+    contratados: NOVA.contratados,
+    proxima: NOVA,
+};
+
+export function precosDaFase(fase: Fase): Precos {
+    return { atual: ATUAL, aviso: AVISO, nova: NOVA }[fase];
+}
+
+export function avulso(precos: Precos, id: IdAvulso): Avulso {
+    return precos.avulsos.find((a) => a.id === id) as Avulso;
 }
 
 /** 1100 → "1.100"; 7.08 → "7,08"; 10.5 → "10,50". */

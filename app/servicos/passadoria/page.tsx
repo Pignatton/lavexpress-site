@@ -6,7 +6,9 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { PACOTES, VIGENCIA, melhorFaixa, reais } from "@/lib/precos";
+import { melhorFaixa, reais } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -27,20 +29,6 @@ export const metadata: Metadata = {
     description:
         "Você lava em casa e a gente passa. Passadoria em pacotes ou avulsa na Lavexpress, em Jardim Camburi, Vitória (ES). Orçamento no WhatsApp.",
 };
-
-/**
- * Menor valor por peça de cada tipo de pacote, derivado de lib/precos.ts.
- * Exibir sempre junto da quantidade de peças em que ele vale.
- */
-
-/** Somente passar — é o serviço que dá nome a esta página. */
-const SO_PASSAR = melhorFaixa(PACOTES.passar);
-/** Lavar + secar + passar — pacote completo, serviço diferente. */
-const COMPLETO = melhorFaixa(PACOTES.lavarSecarPassar);
-
-// O selo principal lidera com SOMENTE PASSAR: a página é "Passadoria".
-const STARTING_PRICE = SO_PASSAR.porPeca;
-const STARTING_PIECES = SO_PASSAR.pecas;
 
 function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
     return (
@@ -67,6 +55,13 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function PassadoriaPage() {
+    const precos = precosAgora();
+    // Menor valor por peça: exibir sempre junto da quantidade em que ele vale.
+    const SO_PASSAR = melhorFaixa(precos.pacotes.passar);
+    const COMPLETO = melhorFaixa(precos.pacotes.lavarSecarPassar);
+    // O selo principal lidera com SOMENTE PASSAR: a página é "Passadoria".
+    const STARTING_PRICE = SO_PASSAR.porPeca;
+    const STARTING_PIECES = SO_PASSAR.pecas;
     // Um link por intenção. A mensagem já diz QUAL serviço a pessoa quer, então
     // o atendimento sabe de cara se é só passar ou lavagem completa — e dá para
     // separar os dois no relatório. O `Ref: LX-XXXXXX` continua sendo carimbado
@@ -92,6 +87,7 @@ export default function PassadoriaPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
@@ -398,7 +394,7 @@ export default function PassadoriaPage() {
                                 },
                                 {
                                     q: "Qual a diferença entre somente passar e lavar + secar + passar?",
-                                    a: `Em "somente passar" você lava em casa e nós passamos: melhor custo R$ ${reais(SO_PASSAR.porPeca)}/peça no pacote de ${SO_PASSAR.pecas} peças (R$ ${reais(SO_PASSAR.valor)}). Em "lavar + secar + passar" cuidamos de tudo: melhor custo R$ ${reais(COMPLETO.porPeca)}/peça no pacote de ${COMPLETO.pecas} peças (R$ ${reais(COMPLETO.valor)}). Os dois são sem fidelidade e com validade de 90 dias. ${VIGENCIA.aviso}`,
+                                    a: `Em "somente passar" você lava em casa e nós passamos: melhor custo R$ ${reais(SO_PASSAR.porPeca)}/peça no pacote de ${SO_PASSAR.pecas} peças (R$ ${reais(SO_PASSAR.valor)}). Em "lavar + secar + passar" cuidamos de tudo: melhor custo R$ ${reais(COMPLETO.porPeca)}/peça no pacote de ${COMPLETO.pecas} peças (R$ ${reais(COMPLETO.valor)}). Os dois são sem fidelidade e com validade de 90 dias. ${precos.aviso}`,
                                 },
                                 {
                                     q: "Qual o prazo?",

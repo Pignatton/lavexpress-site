@@ -7,6 +7,7 @@ import { WhatsAppFloatingButton } from "@/components/layout/whatsapp-floating-bu
 import { AttributionBoot } from "@/components/attribution-boot";
 import { SITE_URL } from "@/lib/site-url";
 import { IS_PREVIEW } from "@/lib/ambiente";
+import { precosAgora } from "@/lib/precos-agora";
 import { JsonLd } from "@/components/seo/json-ld";
 import { negocioLocalJsonLd } from "@/lib/negocio-json-ld";
 
@@ -22,6 +23,9 @@ const poppins = Poppins({
   variable: "--font-poppins",
   display: "swap",
 });
+
+/** Páginas regeradas a cada minuto: é o que faz a tabela virar sozinha em 04/01/2027. */
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   // Resolve URLs relativas de OG/canonical. Sem isto o Next nao consegue
@@ -102,7 +106,7 @@ export default function RootLayout({
             role="status"
             style={{ position: "sticky", top: 0, zIndex: 1000, background: "#B45309", color: "#fff", textAlign: "center", padding: "6px 12px", fontSize: 14, fontWeight: 600 }}
           >
-            AMBIENTE DE TESTE — prévia da tabela 2027 (vigência 04/01/2027), não publicada. Não use para atendimento.
+            AMBIENTE DE TESTE, não publicado. Mostrando a tabela {precosAgora().ano}. Não use para atendimento.
           </div>
         )}
         <JsonLd dados={negocioLocalJsonLd()} />

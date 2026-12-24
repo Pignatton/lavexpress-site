@@ -5,7 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { PACOTES, VIGENCIA, melhorFaixa, reais, type Pacote } from "@/lib/precos";
+import { melhorFaixa, reais, type Pacote } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
+import { NovaTabela } from "@/components/sections/nova-tabela";
 import { TabelaAvulsos } from "@/components/sections/tabela-avulsos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
@@ -26,7 +29,7 @@ import {
 
 export const metadata: Metadata = {
     alternates: { canonical: "/pacotes" },
-    title: "Pacotes de lavanderia por peça: tabela 2027",
+    title: "Pacotes de lavanderia por peça: preços e tamanhos",
     description:
         "Pacotes Lavexpress com quantidade definida de peças, válidos por 90 dias: lavar e secar ou lavar, secar e passar. Jardim Camburi, Vitória.",
 };
@@ -48,9 +51,6 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
 
 
 
-/** Exemplo de economia do MASTER: 3 pacotes de 40 × 1 de 120, lavar + secar + passar. */
-const PEQUENO = PACOTES.lavarSecarPassar[0];
-const GRANDE = PACOTES.lavarSecarPassar[3];
 
 function PackageCard({
     title,
@@ -233,6 +233,10 @@ function PackageCard({
 }
 
 export default function PacotesPage() {
+    const precos = precosAgora();
+    // Exemplo de economia: 3 pacotes de 40 × 1 de 120, lavar + secar + passar.
+    const PEQUENO = precos.pacotes.lavarSecarPassar[0];
+    const GRANDE = precos.pacotes.lavarSecarPassar[3];
     const waHelp = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
         text: "Olá! Quero uma recomendação do melhor pacote para minha rotina. Posso te dizer quantas peças uso por semana?",
@@ -241,8 +245,9 @@ export default function PacotesPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
-            <JsonLd dados={ofertasJsonLd()} />
+            <JsonLd dados={ofertasJsonLd(precos)} />
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
                 <section className="relative pt-32 pb-16 overflow-hidden">
@@ -427,7 +432,9 @@ export default function PacotesPage() {
                                 3 opções claras — para 3 rotinas diferentes
                             </h2>
                             <p className="text-slate-600 leading-relaxed">
-                                {VIGENCIA.aviso} {VIGENCIA.contratados} Se você não tiver certeza agora, clique em <strong>“Recomendar meu pacote”</strong> e
+                                {precos.aviso}{" "}
+                                {precos.proxima && <a href="#nova-tabela" className="font-bold text-emerald-700 underline">Ver a nova tabela.</a>}{" "}
+                                {precos.contratados} Se você não tiver certeza agora, clique em <strong>“Recomendar meu pacote”</strong> e
                                 a gente te indica o ideal em poucos minutos no WhatsApp.
                             </p>
                         </div>
@@ -437,7 +444,7 @@ export default function PacotesPage() {
                                 title="Lavar + Secar"
                                 profileLine="dia a dia e família"
                                 description="O essencial bem feito: roupas limpas, cheirosas e dobradas. Ideal para manter a semana em ordem sem complicação."
-                                items={PACOTES.lavarSecar}
+                                items={precos.pacotes.lavarSecar}
                                 color="green"
                                 icon={Sparkles}
                             />
@@ -446,7 +453,7 @@ export default function PacotesPage() {
                                 title="Lavar + Secar + Passar"
                                 profileLine="quem quer praticidade total"
                                 description="Lavar, secar e passar com padrão consistente. Para quem quer pegar e usar — e não perder tempo com ferro."
-                                items={PACOTES.lavarSecarPassar}
+                                items={precos.pacotes.lavarSecarPassar}
                                 color="blue"
                                 icon={ShieldCheck}
                             />
@@ -455,7 +462,7 @@ export default function PacotesPage() {
                                 title="Só Passar"
                                 profileLine="quem lava em casa"
                                 description="Você cuida da lavagem e a gente resolve o mais chato: roupas alinhadas e prontas para usar no dia a dia."
-                                items={PACOTES.passar}
+                                items={precos.pacotes.passar}
                                 color="slate"
                                 icon={Clock}
                             />
@@ -500,7 +507,8 @@ export default function PacotesPage() {
                         </div>
                     </div>
                 </section>
-                <TabelaAvulsos />
+                <TabelaAvulsos precos={precos} />
+                <NovaTabela precos={precos.proxima} />
             </main>
 
             <SiteFooter />

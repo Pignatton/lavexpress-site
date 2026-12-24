@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ITEMS, calcularTotal, formatarMoeda, nomeCompleto } from "@/lib/calcularEstimativa";
-import { VIGENCIA } from "@/lib/precos";
+import { calcularTotal, formatarMoeda, nomeCompleto } from "@/lib/calcularEstimativa";
+import type { Precos } from "@/lib/precos";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { linkWhatsAppComAtribuicao } from "@/lib/attribution-client";
 import { motion } from "framer-motion";
 
-export function QuickCalculator() {
+export function QuickCalculator({ precos }: { precos: Precos }) {
     const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
 
     const updateQuantity = (id: string, delta: number) => {
@@ -21,19 +21,19 @@ export function QuickCalculator() {
         });
     };
 
-    const total = calcularTotal(quantities);
+    const total = calcularTotal(precos, quantities);
     const totalItems = Object.values(quantities).reduce((a, b) => a + b, 0);
 
     const handleSchedule = () => {
         const itemsList = Object.entries(quantities)
             .filter(([_, qty]) => qty > 0)
             .map(([id, qty]) => {
-                const item = ITEMS.find((i) => i.id === id);
+                const item = precos.avulsos.find((i) => i.id === id);
                 return item ? `${qty}x ${nomeCompleto(item)}${item.aPartirDe ? " (a partir de)" : ""}` : "";
             })
             .join("\n");
 
-        const message = `Olá! Fiz uma simulação no site:\n\n${itemsList}\n\n*Total estimado: ${formatarMoeda(total)}* (tabela válida a partir de 04/01/2027)\n\nPodem confirmar o valor e como levar as peças?`;
+        const message = `Olá! Fiz uma simulação no site:\n\n${itemsList}\n\n*Total estimado: ${formatarMoeda(total)}* (${precos.avisoCurto})\n\nPodem confirmar o valor e como levar as peças?`;
 
         // Síncrono: o `window.open` acontece dentro do gesto do usuário, senão
         // o bloqueador de pop-up derruba o lead.
@@ -75,7 +75,7 @@ export function QuickCalculator() {
                         </CardHeader>
                         <CardContent className="grid gap-6">
                             <div className="grid max-h-[420px] gap-4 overflow-y-auto pr-2">
-                                {ITEMS.map((item) => (
+                                {precos.avulsos.map((item) => (
                                     <div key={item.id} className="flex items-center justify-between">
                                         <div className="flex flex-col">
                                             <span className="font-medium text-slate-900">{nomeCompleto(item)}</span>
@@ -110,7 +110,13 @@ export function QuickCalculator() {
                                     <span className="text-sm text-slate-600">Total estimado</span>
                                     <span className="text-2xl font-bold text-slate-900">{formatarMoeda(total)}</span>
                                 </div>
-                                <p className="mb-3 text-xs text-slate-500">{VIGENCIA.aviso}</p>
+                                {precos.proxima && totalItems > 0 && (
+                                    <div className="mb-3 flex items-center justify-between text-sm font-semibold text-emerald-700">
+                                        <span>A partir de 04/01/2027</span>
+                                        <span>{formatarMoeda(calcularTotal(precos.proxima, quantities))}</span>
+                                    </div>
+                                )}
+                                <p className="mb-3 text-xs text-slate-500">{precos.aviso}</p>
                                 <Button
                                     className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-green-600 hover:brightness-110 shadow-lg shadow-blue-600/20"
                                     onClick={handleSchedule}

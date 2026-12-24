@@ -1,19 +1,23 @@
-import { AVULSOS, GRUPOS_AVULSOS, VIGENCIA, reais, type Avulso } from "@/lib/precos";
+import { GRUPOS_AVULSOS, reais, type Precos } from "@/lib/precos";
 
 /** Tabela completa de avulsos. Os valores vêm só de lib/precos.ts. */
-export function TabelaAvulsos() {
-    const itens: readonly Avulso[] = AVULSOS;
+export function TabelaAvulsos({
+    precos,
+    id = "avulsos",
+    titulo = "Serviços avulsos: contrate só o que precisa",
+}: { precos: Precos; id?: string; titulo?: string }) {
+    const itens = precos.avulsos;
     return (
-        <section id="avulsos" className="scroll-mt-24 border-t border-slate-100 bg-white py-14 md:py-20">
+        <section id={id} className="scroll-mt-24 border-t border-slate-100 bg-white py-14 md:py-20">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="mx-auto mb-10 max-w-3xl text-center">
                     <h2 className="mb-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
-                        Serviços avulsos: contrate só o que precisa
+                        {titulo}
                     </h2>
                     <p className="text-lg text-slate-600">
                         Sem pacote. O valor final das peças “a partir de” sai depois da avaliação.
                     </p>
-                    <p className="mt-2 text-sm font-semibold text-blue-700">{VIGENCIA.aviso}</p>
+                    <p className="mt-2 text-sm font-semibold text-blue-700">{precos.aviso}</p>
                 </div>
                 <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
                     {GRUPOS_AVULSOS.map((grupo) => (

@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { QuickCalculator } from "@/components/sections/quick-calculator";
 
 export const metadata: Metadata = {
@@ -20,7 +22,8 @@ export default function AgendamentoPage() {
                     </p>
                 </div>
 
-                <QuickCalculator />
+                <ViradaPrecos />
+                <QuickCalculator precos={precosAgora()} />
             </div>
         </main>
     );

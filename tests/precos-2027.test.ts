@@ -4,14 +4,17 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { ITEMS, calcularTotal } from "@/lib/calcularEstimativa";
+import { calcularTotal } from "@/lib/calcularEstimativa";
 import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
-import { AVULSOS, PACOTES, VIGENCIA, avulso, melhorFaixa, reais, type Avulso } from "@/lib/precos";
+import { INSTANTES, avulso, faseEm, melhorFaixa, precosDaFase, reais } from "@/lib/precos";
 
 /**
  * Tabela 2027, vigência 04/01/2027. `fonte-master-2027.csv` é cópia da fonte
  * dos catálogos MASTER homologados em 22/12/2026: preço divergente derruba o teste.
  */
+const NOVA = precosDaFase("nova");
+const PACOTES = NOVA.pacotes;
+const AVULSOS = NOVA.avulsos;
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const linhas = readFileSync(join(raiz, "tests/fonte-master-2027.csv"), "utf8")
     .replace(/^\uFEFF/, "").trim().split(/\r?\n/).slice(1)
@@ -49,7 +52,7 @@ describe("Avulsos iguais ao MASTER", () => {
     const fonte = linhas.filter((l) => !l.servico.startsWith("Pacote"));
     const chave = (nome: string, passar: boolean) => `${passar ? "passar:" : ""}${nome.toLowerCase()}`;
     // O MASTER junta queen e king numa linha só, com o mesmo preço.
-    const site = new Map((AVULSOS as readonly Avulso[]).flatMap((a) => {
+    const site = new Map(AVULSOS.flatMap((a) => {
         const nomes = a.id === "edredom-queen-king" ? ["Edredom queen", "Edredom king"] : [a.nome];
         return nomes.map((n) => [chave(n, a.grupo === "Somente passar"), a] as const);
     }));
@@ -63,9 +66,8 @@ describe("Avulsos iguais ao MASTER", () => {
         }
     });
     it("simulador usa a mesma tabela e soma certo", () => {
-        expect(ITEMS).toBe(AVULSOS);
-        expect(calcularTotal({ cesto: 2, terno: 1, "edredom-casal": 1 })).toBe(245);
-        expect(calcularTotal({ inexistente: 3 })).toBe(0);
+        expect(calcularTotal(NOVA, { cesto: 2, terno: 1, "edredom-casal": 1 })).toBe(245);
+        expect(calcularTotal(NOVA, { inexistente: 3 })).toBe(0);
     });
 });
 
@@ -84,16 +86,15 @@ describe("Fonte única", () => {
         expect(achados).toEqual([]);
     });
     it("vigência declarada e usada nos dados estruturados", () => {
-        expect(VIGENCIA.inicio).toBe("2027-01-04");
-        expect(VIGENCIA.aviso).toContain("04/01/2027");
-        const ofertas = (ofertasJsonLd().itemListElement as { validFrom: string }[]);
+        expect(NOVA.aviso).toContain("04/01/2027");
+        const ofertas = (ofertasJsonLd(NOVA).itemListElement as { validFrom: string }[]);
         expect(ofertas).toHaveLength(39);
-        expect(ofertas.every((o) => o.validFrom === VIGENCIA.inicio)).toBe(true);
+        expect(ofertas.every((o) => o.validFrom === INSTANTES.inicio)).toBe(true);
     });
     it("formato dos valores", () => {
         expect(reais(1100)).toBe("1.100");
         expect(reais(10.5)).toBe("10,50");
-        expect(reais(avulso("cesto").valor)).toBe("65");
+        expect(reais(avulso(NOVA, "cesto").valor)).toBe("65");
     });
 });
 

@@ -6,7 +6,9 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { VIGENCIA, avulso, reais } from "@/lib/precos";
+import { avulso, reais } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -53,6 +55,7 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function SneakersPage() {
+    const precos = precosAgora();
     const waAgendar = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
         text:
@@ -68,6 +71,7 @@ export default function SneakersPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
@@ -203,11 +207,11 @@ export default function SneakersPage() {
                                         </div>
                                         <div className="flex items-baseline gap-1">
                                             <span className="text-xs md:text-sm font-bold text-slate-400">R$</span>
-                                            <span className="text-3xl md:text-4xl font-extrabold text-slate-900">{reais(avulso("tenis").valor)}</span>
+                                            <span className="text-3xl md:text-4xl font-extrabold text-slate-900">{reais(avulso(precos, "tenis").valor)}</span>
                                             <span className="text-xs md:text-sm font-bold text-slate-400">,00</span>
                                         </div>
                                         <div className="mt-1.5 md:mt-2 text-[10px] md:text-xs text-slate-600 font-semibold leading-tight">
-                                            Avaliamos o par antes de fechar. {VIGENCIA.aviso}
+                                            Avaliamos o par antes de fechar. {precos.aviso}
                                         </div>
                                     </div>
                                 </div>
