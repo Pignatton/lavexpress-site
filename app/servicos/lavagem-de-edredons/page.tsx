@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
+import { VIGENCIA, avulso, reais } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -21,12 +22,15 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Lavagem de Edredons e Cobertores | Lavexpress",
+    alternates: { canonical: "/servicos/lavagem-de-edredons" },
+    title: "Lavagem de Edredons e Cobertores",
     description:
-        "Lavagem e secagem completa de edredons e cobertores com padrão profissional: mais volume, maciez e sensação de limpeza. Coleta e entrega em Vitória/ES.",
+        "Lavagem e secagem de edredons e cobertores em Jardim Camburi, Vitória (ES). Solteiro, casal, queen e king. Orçamento no WhatsApp antes de fechar.",
 };
 
-const STARTING_PRICE = 45; // a partir de R$ 45,00 (edredom solteiro, preço praticado em 2026)
+const SOLTEIRO = avulso("edredom-solteiro");
+const CASAL = avulso("edredom-casal");
+const QUEEN_KING = avulso("edredom-queen-king");
 
 function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
     return (
@@ -50,10 +54,6 @@ function Pill({ children }: { children: React.ReactNode }) {
             {children}
         </span>
     );
-}
-
-function formatBRL(value: number) {
-    return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export default function EdredonsPage() {
@@ -126,7 +126,7 @@ export default function EdredonsPage() {
                                 <div className="flex flex-wrap items-center gap-3 mb-6">
                                     <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-extrabold text-slate-900 shadow-sm">
                                         <span className="text-slate-500 font-bold">A partir de</span>
-                                        <span className="text-blue-600">R$ {formatBRL(STARTING_PRICE)}</span>
+                                        <span className="text-blue-600">R$ {reais(SOLTEIRO.valor)} (solteiro)</span>
                                     </div>
                                     <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-extrabold text-blue-700 shadow-sm">
                                         <ShieldCheck className="h-4 w-4" />
@@ -134,7 +134,7 @@ export default function EdredonsPage() {
                                     </div>
                                     <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-extrabold text-emerald-700 shadow-sm">
                                         <Truck className="h-4 w-4" />
-                                        Você não precisa transportar
+                                        {LAVEXPRESS.coletaEntrega.selo}
                                     </div>
                                 </div>
 
@@ -179,7 +179,7 @@ export default function EdredonsPage() {
                                         asChild
                                     >
                                         <WhatsAppLink href={waAgendar} target="_blank" rel="noreferrer">
-                                            <span className="hidden sm:inline">Agendar coleta</span>
+                                            <span className="hidden sm:inline">Pedir orçamento</span>
                                             <span className="sm:hidden">Agendar</span>
                                             <ArrowRight className="ml-2 h-5 w-5" />
                                         </WhatsAppLink>
@@ -207,7 +207,7 @@ export default function EdredonsPage() {
                                 </div>
 
                                 <p className="mt-4 text-xs text-slate-500">
-                                    Observação: valor final varia por tamanho (solteiro/casal/queen/king), tipo e quantidade. Confirmamos no WhatsApp antes de fechar.
+                                    Edredom solteiro R$ {reais(SOLTEIRO.valor)}, casal R$ {reais(CASAL.valor)}, queen e king R$ {reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. {VIGENCIA.aviso}
                                 </p>
                             </div>
 
@@ -232,12 +232,12 @@ export default function EdredonsPage() {
                                         <div className="flex items-baseline gap-1">
                                             <span className="text-xs md:text-sm font-bold text-slate-400">R$</span>
                                             <span className="text-3xl md:text-4xl font-extrabold text-slate-900">
-                                                {String(STARTING_PRICE)}
+                                                {reais(SOLTEIRO.valor)}
                                             </span>
                                             <span className="text-xs md:text-sm font-bold text-slate-400">,00</span>
                                         </div>
                                         <div className="mt-1.5 md:mt-2 text-[10px] md:text-xs text-slate-600 font-semibold leading-tight">
-                                            Valor varia por tamanho/tipo/quantidade.
+                                            Solteiro. Casal: R$ {reais(CASAL.valor)}. Queen e king: R$ {reais(QUEEN_KING.valor)}.
                                         </div>
                                         <div className="mt-2 md:mt-3 text-[10px] md:text-xs text-emerald-700 font-extrabold flex items-center gap-1">
                                             <CheckCircle2 className="h-3 w-3" />
@@ -374,7 +374,7 @@ export default function EdredonsPage() {
                                         asChild
                                     >
                                         <WhatsAppLink href={waAgendar} target="_blank" rel="noreferrer">
-                                            Agendar coleta
+                                            Pedir orçamento
                                             <ArrowRight className="ml-2 h-4 w-4" />
                                         </WhatsAppLink>
                                     </Button>
@@ -453,11 +453,11 @@ export default function EdredonsPage() {
                                 },
                                 {
                                     q: "Vocês buscam e entregam?",
-                                    a: "Sim. A coleta e entrega dependem da área atendida — confirmamos rapidinho pelo seu bairro/CEP.",
+                                    a: LAVEXPRESS.coletaEntrega.condicaoFrase,
                                 },
                                 {
                                     q: "Qual o valor?",
-                                    a: `A partir de R$ ${formatBRL(STARTING_PRICE)}. O valor varia conforme tamanho, tipo (edredom/cobertor) e quantidade. Confirmamos antes de finalizar.`,
+                                    a: `Solteiro R$ ${reais(SOLTEIRO.valor)}, casal R$ ${reais(CASAL.valor)}, queen e king R$ ${reais(QUEEN_KING.valor)}. Cobertor: sob avaliação. ${VIGENCIA.aviso}`,
                                 },
                             ].map((item) => (
                                 <Card key={item.q} className="p-6 rounded-2xl border-slate-100 bg-slate-50/50">

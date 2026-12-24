@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { PACOTES } from "@/lib/catalogo";
+import { PACOTES, VIGENCIA, melhorFaixa, reais } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -22,27 +22,21 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/servicos/passadoria" },
     title: "Passadoria em Jardim Camburi, Vitória",
     description:
-        "Você lava em casa e a gente passa. Passadoria avulsa e camisa social na Lavexpress, em Jardim Camburi, Vitória (ES). Orçamento no WhatsApp.",
+        "Você lava em casa e a gente passa. Passadoria em pacotes ou avulsa na Lavexpress, em Jardim Camburi, Vitória (ES). Orçamento no WhatsApp.",
 };
 
 /**
- * Melhor custo por peça DENTRO do pacote com passadoria (Lavar + Secar + Passar).
- *
- * Derivado da tabela real em `PACOTES.lavarSecarPassar` — nunca escrito à mão.
- * Antes havia aqui um `4.40` fixo, que é o melhor preço do pacote
- * **lavar + secar** (215 peças). O pacote com passadoria não chega a esse
- * valor: o melhor dele é R$ 4,41, em 320 peças. A página anunciava o número
- * do pacote errado em cinco lugares.
+ * Menor valor por peça de cada tipo de pacote, derivado de lib/precos.ts.
+ * Exibir sempre junto da quantidade de peças em que ele vale.
  */
-const melhorDe = (tabela: { pecas: number; valor: number; porPeca: number }[]) =>
-    tabela.reduce((a, b) => (b.porPeca < a.porPeca ? b : a));
 
 /** Somente passar — é o serviço que dá nome a esta página. */
-const SO_PASSAR = melhorDe(PACOTES.passar);
+const SO_PASSAR = melhorFaixa(PACOTES.passar);
 /** Lavar + secar + passar — pacote completo, serviço diferente. */
-const COMPLETO = melhorDe(PACOTES.lavarSecarPassar);
+const COMPLETO = melhorFaixa(PACOTES.lavarSecarPassar);
 
 // O selo principal lidera com SOMENTE PASSAR: a página é "Passadoria".
 const STARTING_PRICE = SO_PASSAR.porPeca;
@@ -70,10 +64,6 @@ function Pill({ children }: { children: React.ReactNode }) {
             {children}
         </span>
     );
-}
-
-function formatBRL(value: number) {
-    return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export default function PassadoriaPage() {
@@ -163,10 +153,10 @@ export default function PassadoriaPage() {
                                             Somente passar
                                         </span>
                                         <span className="text-sm font-extrabold text-blue-600">
-                                            R$ {formatBRL(SO_PASSAR.porPeca)}/peça
+                                            R$ {reais(SO_PASSAR.porPeca)}/peça
                                         </span>
                                         <span className="text-[11px] font-semibold text-slate-600">
-                                            pacote de {SO_PASSAR.pecas} peças · R$ {formatBRL(SO_PASSAR.valor)}
+                                            pacote de {SO_PASSAR.pecas} peças · R$ {reais(SO_PASSAR.valor)}
                                         </span>
                                     </div>
 
@@ -175,10 +165,10 @@ export default function PassadoriaPage() {
                                             Lavar + secar + passar
                                         </span>
                                         <span className="text-sm font-extrabold text-emerald-600">
-                                            R$ {formatBRL(COMPLETO.porPeca)}/peça
+                                            R$ {reais(COMPLETO.porPeca)}/peça
                                         </span>
                                         <span className="text-[11px] font-semibold text-slate-600">
-                                            pacote de {COMPLETO.pecas} peças · R$ {formatBRL(COMPLETO.valor)}
+                                            pacote de {COMPLETO.pecas} peças · R$ {reais(COMPLETO.valor)}
                                         </span>
                                     </div>
 
@@ -275,7 +265,7 @@ export default function PassadoriaPage() {
                                 </div>
 
                                 <p className="mt-4 text-xs text-slate-500">
-                                    Observação: são dois serviços diferentes. &quot;Somente passar&quot; chega a R$ {formatBRL(SO_PASSAR.porPeca)}/peça no pacote de {SO_PASSAR.pecas} peças (R$ {formatBRL(SO_PASSAR.valor)}). &quot;Lavar + secar + passar&quot; chega a R$ {formatBRL(COMPLETO.porPeca)}/peça no pacote de {COMPLETO.pecas} peças (R$ {formatBRL(COMPLETO.valor)}). Pacotes menores têm custo por peça maior. Sem fidelidade · validade de 90 dias. Tabela completa em Pacotes.
+                                    Observação: são dois serviços diferentes. &quot;Somente passar&quot; chega a R$ {reais(SO_PASSAR.porPeca)}/peça no pacote de {SO_PASSAR.pecas} peças (R$ {reais(SO_PASSAR.valor)}). &quot;Lavar + secar + passar&quot; chega a R$ {reais(COMPLETO.porPeca)}/peça no pacote de {COMPLETO.pecas} peças (R$ {reais(COMPLETO.valor)}). Pacotes menores têm custo por peça maior. Sem fidelidade · validade de 90 dias. Tabela completa em Pacotes.
                                 </p>
                             </div>
 
@@ -300,15 +290,15 @@ export default function PassadoriaPage() {
                                         <div className="flex items-baseline gap-1">
                                             <span className="text-xs md:text-sm font-bold text-slate-400">R$</span>
                                             <span className="text-3xl md:text-4xl font-extrabold text-slate-900">
-                                                {String(STARTING_PRICE).replace(".", ",")}
+                                                {reais(STARTING_PRICE)}
                                             </span>
                                             <span className="text-xs md:text-sm font-bold text-slate-400">/peça</span>
                                         </div>
                                         <div className="mt-1.5 md:mt-2 text-[10px] md:text-xs text-slate-600 font-semibold leading-tight">
-                                            No pacote de {STARTING_PIECES} peças (R$ {formatBRL(SO_PASSAR.valor)}). Pacotes menores têm custo por peça maior.
+                                            No pacote de {STARTING_PIECES} peças (R$ {reais(SO_PASSAR.valor)}). Pacotes menores têm custo por peça maior.
                                         </div>
                                         <div className="mt-1 text-[10px] md:text-xs text-slate-500 font-semibold leading-tight">
-                                            Lavar + secar + passar: R$ {formatBRL(COMPLETO.porPeca)}/peça no pacote de {COMPLETO.pecas}.
+                                            Lavar + secar + passar: R$ {reais(COMPLETO.porPeca)}/peça no pacote de {COMPLETO.pecas}.
                                         </div>
                                         <div className="mt-2 md:mt-3 text-[10px] md:text-xs text-emerald-700 font-extrabold flex items-center gap-1">
                                             <CheckCircle2 className="h-3 w-3" />
@@ -404,11 +394,11 @@ export default function PassadoriaPage() {
                             {[
                                 {
                                     q: "Esse valor é avulso?",
-                                    a: `Não. R$ ${formatBRL(SO_PASSAR.porPeca)}/peça é o melhor custo do pacote de somente passar, e vale no pacote de ${SO_PASSAR.pecas} peças (R$ ${formatBRL(SO_PASSAR.valor)}). Pacotes menores têm custo por peça maior, e o valor avulso é outro. No WhatsApp informamos a opção ideal para a sua quantidade.`,
+                                    a: `Não. R$ ${reais(SO_PASSAR.porPeca)}/peça é o melhor custo do pacote de somente passar, e vale no pacote de ${SO_PASSAR.pecas} peças (R$ ${reais(SO_PASSAR.valor)}). Pacotes menores têm custo por peça maior, e o valor avulso é outro. No WhatsApp informamos a opção ideal para a sua quantidade.`,
                                 },
                                 {
                                     q: "Qual a diferença entre somente passar e lavar + secar + passar?",
-                                    a: `Em "somente passar" você lava em casa e nós passamos: melhor custo R$ ${formatBRL(SO_PASSAR.porPeca)}/peça no pacote de ${SO_PASSAR.pecas} peças (R$ ${formatBRL(SO_PASSAR.valor)}). Em "lavar + secar + passar" cuidamos de tudo: melhor custo R$ ${formatBRL(COMPLETO.porPeca)}/peça no pacote de ${COMPLETO.pecas} peças (R$ ${formatBRL(COMPLETO.valor)}). Os dois são sem fidelidade e com validade de 90 dias.`,
+                                    a: `Em "somente passar" você lava em casa e nós passamos: melhor custo R$ ${reais(SO_PASSAR.porPeca)}/peça no pacote de ${SO_PASSAR.pecas} peças (R$ ${reais(SO_PASSAR.valor)}). Em "lavar + secar + passar" cuidamos de tudo: melhor custo R$ ${reais(COMPLETO.porPeca)}/peça no pacote de ${COMPLETO.pecas} peças (R$ ${reais(COMPLETO.valor)}). Os dois são sem fidelidade e com validade de 90 dias. ${VIGENCIA.aviso}`,
                                 },
                                 {
                                     q: "Qual o prazo?",

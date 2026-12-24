@@ -9,6 +9,7 @@ const ATUALIZADO_EM = "21 de novembro de 2026";
 const RAZAO_SOCIAL = "PIGNATTON LAVANDERIA LTDA";
 
 export const metadata = {
+    alternates: { canonical: "/privacidade-whatsapp" },
     title: "Privacidade do Atendimento no WhatsApp",
     description:
         "Como a Lavexpress Lavanderia trata seus dados no atendimento automatizado pelo WhatsApp: dados, finalidades, fornecedores, prazos e seus direitos.",

@@ -40,7 +40,7 @@ const NAV_MOBILE: NavItem[] = [
     { href: "/#servicos", label: "Serviços" },
     { href: "/pacotes", label: "Pacotes Lavexpress" },
     { href: "/empresas", label: "Empresas e Uniformes" },
-    { href: "/agendamento", label: "Agendar Coleta" },
+    { href: "/agendamento", label: "Simular preços" },
     { href: "/servicos/lavagem-de-ternos", label: "Ternos e Roupas Sociais" },
     { href: "/sobre", label: "Sobre Nós" },
     { href: "/contato", label: "Contato" },

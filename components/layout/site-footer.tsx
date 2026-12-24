@@ -80,7 +80,7 @@ export function SiteFooter() {
                             </li>
                             <li>
                                 <Link href="/agendamento" className="hover:text-emerald-600 transition-colors inline-flex items-center gap-1">
-                                    Agendar Coleta
+                                    Simular preços
                                 </Link>
                             </li>
                             <li>

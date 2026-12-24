@@ -1,23 +1,17 @@
-export interface ClothingItem {
-    id: string;
-    name: string;
-    price: number;
-    category: "dia-a-dia" | "social" | "cama-mesa";
-}
+import { AVULSOS, type Avulso } from "@/lib/precos";
 
-export const ITEMS: ClothingItem[] = [
-    { id: "Camisa Social Manga Longa", name: "Camisa (Social Manga Longa)", price: 18.00, category: "dia-a-dia" },
-    { id: "Calça Jeans", name: "Calça Jeans", price: 15.00, category: "dia-a-dia" },
-    { id: "Tênis", name: "Tênis", price: 50.00, category: "dia-a-dia" },
-    { id: "Terno Completo", name: "Terno Completo", price: 48.00, category: "social" },
-    { id: "Cortinas (a partir)", name: "Cortinas (a partir)", price: 55.00, category: "social" },
-    { id: "Edredom Casal", name: "Edredom Casal", price: 50.00, category: "cama-mesa" },
-];
+/** Itens do simulador: a tabela de avulsos inteira, sem preço próprio aqui. */
+export const ITEMS: readonly Avulso[] = AVULSOS;
+
+/** "Blazer" existe em dois serviços: na lista enviada ao WhatsApp, o de passar precisa dizer que é só passar. */
+export function nomeCompleto(item: Avulso): string {
+    return item.grupo === "Somente passar" ? `${item.nome} (só passar)` : item.nome;
+}
 
 export function calcularTotal(items: { [key: string]: number }): number {
     return Object.entries(items).reduce((total, [id, quantity]) => {
         const item = ITEMS.find((i) => i.id === id);
-        return total + (item ? item.price * quantity : 0);
+        return total + (item ? item.valor * quantity : 0);
     }, 0);
 }
 

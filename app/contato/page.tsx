@@ -20,7 +20,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Contato | Lavexpress Lavanderia",
+    alternates: { canonical: "/contato" },
+    title: "Contato",
     description:
         "Fale com a Lavexpress. Atendimento via WhatsApp, endereço em Jardim Camburi e horários de funcionamento.",
 };

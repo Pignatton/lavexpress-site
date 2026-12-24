@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ITEMS, calcularTotal, formatarMoeda } from "@/lib/calcularEstimativa";
+import { ITEMS, calcularTotal, formatarMoeda, nomeCompleto } from "@/lib/calcularEstimativa";
+import { VIGENCIA } from "@/lib/precos";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { linkWhatsAppComAtribuicao } from "@/lib/attribution-client";
@@ -28,11 +29,11 @@ export function QuickCalculator() {
             .filter(([_, qty]) => qty > 0)
             .map(([id, qty]) => {
                 const item = ITEMS.find((i) => i.id === id);
-                return `${qty}x ${item?.name}`;
+                return item ? `${qty}x ${nomeCompleto(item)}${item.aPartirDe ? " (a partir de)" : ""}` : "";
             })
-            .join(", ");
+            .join("\n");
 
-        const message = `Olá! Fiz uma simulação no site:\n\n${itemsList}\n\n*Total Estimado: ${formatarMoeda(total)}*\n\nGostaria de agendar a coleta.`;
+        const message = `Olá! Fiz uma simulação no site:\n\n${itemsList}\n\n*Total estimado: ${formatarMoeda(total)}* (tabela válida a partir de 04/01/2027)\n\nPodem confirmar o valor e como levar as peças?`;
 
         // Síncrono: o `window.open` acontece dentro do gesto do usuário, senão
         // o bloqueador de pop-up derruba o lead.
@@ -52,7 +53,7 @@ export function QuickCalculator() {
                             Quanto vai custar?
                         </h2>
                         <p className="mt-4 text-lg text-slate-600">
-                            Faça uma simulação rápida dos itens mais comuns. Temos preços transparentes e justos para você não ter surpresas.
+                            Some os serviços avulsos e veja uma estimativa. O valor final é confirmado depois de avaliar as peças. Para roupa de toda semana, compare com os pacotes.
                         </p>
 
                         <div className="mt-8 grid gap-4">
@@ -73,12 +74,12 @@ export function QuickCalculator() {
                             <CardTitle>Simulador de Preço</CardTitle>
                         </CardHeader>
                         <CardContent className="grid gap-6">
-                            <div className="grid gap-4">
+                            <div className="grid max-h-[420px] gap-4 overflow-y-auto pr-2">
                                 {ITEMS.map((item) => (
                                     <div key={item.id} className="flex items-center justify-between">
                                         <div className="flex flex-col">
-                                            <span className="font-medium text-slate-900">{item.name}</span>
-                                            <span className="text-xs text-slate-500">{formatarMoeda(item.price)}</span>
+                                            <span className="font-medium text-slate-900">{nomeCompleto(item)}</span>
+                                            <span className="text-xs text-slate-500">{item.aPartirDe ? "a partir de " : ""}{formatarMoeda(item.valor)}</span>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <Button
@@ -106,15 +107,16 @@ export function QuickCalculator() {
 
                             <div className="mt-4 rounded-xl bg-slate-50 p-4 border border-slate-100">
                                 <div className="flex items-center justify-between mb-4">
-                                    <span className="text-sm text-slate-600">Total Estimado</span>
+                                    <span className="text-sm text-slate-600">Total estimado</span>
                                     <span className="text-2xl font-bold text-slate-900">{formatarMoeda(total)}</span>
                                 </div>
+                                <p className="mb-3 text-xs text-slate-500">{VIGENCIA.aviso}</p>
                                 <Button
                                     className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-green-600 hover:brightness-110 shadow-lg shadow-blue-600/20"
                                     onClick={handleSchedule}
                                     disabled={totalItems === 0}
                                 >
-                                    Agendar Coleta com esses itens
+                                    Enviar esta lista no WhatsApp
                                 </Button>
                             </div>
                         </CardContent>

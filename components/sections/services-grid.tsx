@@ -15,7 +15,6 @@ const SERVICES = [
         image: "/images/service_basket.png", // Generated
         features: ["Roupas do dia a dia", "Cama e banho simples", "Roupas dobradas"],
         link: "/servicos/lavagem-de-roupas",
-        badge: "Mais Popular",
     },
     {
         title: "Pacotes Lavexpress",
@@ -23,7 +22,7 @@ const SERVICES = [
         image: "/images/carousel_folded_shirts.png", // Reused Generated
         features: [`Validade de ${LAVEXPRESS.regrasPacotes.validadeDias} dias`, "Valor por peça menor nos pacotes maiores", "Coleta e entrega: consulte as condições"],
         link: "/pacotes",
-        badge: "Melhor Custo",
+        badge: "Use em até 90 dias",
     },
     {
         title: "Tênis e Calçados",

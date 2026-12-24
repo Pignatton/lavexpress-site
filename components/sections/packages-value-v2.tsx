@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { LAVEXPRESS } from "@/lib/lavexpress";
+import { PACOTES, VIGENCIA, melhorFaixa, reais } from "@/lib/precos";
 import { motion, useReducedMotion } from "framer-motion";
 import {
     ArrowRight,
@@ -21,21 +22,12 @@ import Link from "next/link";
 type Mode = "pacotes" | "avulso" | "emcasa";
 
 type Props = {
-    pricePerPieceFrom?: number; // ex 4.40
     ratingFallback?: number;
     totalFallback?: number;
-    slaWashDry?: string; // "24–48h"
-    slaIron?: string; // "4–5 dias úteis"
 };
 
-function formatBRL(v: number) {
-    return `R$ ${v.toFixed(2).replace(".", ",")}`;
-}
-
-function scrollToPlans() {
-    const el = document.getElementById("planos");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+/** Menor valor por peça, sempre exibido com a faixa em que ele vale. */
+const MELHOR = melhorFaixa(PACOTES.lavarSecar);
 
 function StarsRow({ value }: { value: number }) {
     return (
@@ -55,14 +47,11 @@ type ReviewsApi = {
 };
 
 export function PackagesValueV2({
-    pricePerPieceFrom = 4.4,
     ratingFallback = LAVEXPRESS.google.rating,
     totalFallback = LAVEXPRESS.google.reviews,
-    slaWashDry = "24–48h",
-    slaIron = "4–5 dias úteis",
 }: Props) {
     const reduceMotion = useReducedMotion();
-    const priceLabel = formatBRL(pricePerPieceFrom);
+    const priceLabel = `R$ ${reais(MELHOR.porPeca)}`;
 
     const [mode, setMode] = React.useState<Mode>("pacotes");
     const [reviewsMeta, setReviewsMeta] = React.useState<ReviewsApi | null>(null);
@@ -99,7 +88,7 @@ export function PackagesValueV2({
             kicker: "Recomendado para quem quer custo-benefício e previsibilidade",
             title: (
                 <>
-                    Pacotes Lavexpress são melhores porque entrega{" "}
+                    Com os pacotes Lavexpress, você tem{" "}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">
                         padrão profissional + previsibilidade
                     </span>{" "}
@@ -109,15 +98,15 @@ export function PackagesValueV2({
             desc: (
                 <>
                     Você não compra “lavagem”. Você compra{" "}
-                    <strong>rotina resolvida</strong>: coleta, processo padronizado e entrega
-                    no prazo — com preço por peça que faz sentido.
+                    <strong>rotina resolvida</strong>: você escolhe a quantidade de
+                    peças, usa aos poucos em até 90 dias e sabe quanto vai gastar.
                 </>
             ),
             bullets: [
                 {
                     icon: Wallet,
                     title: "Preço por peça que vale a pena",
-                    desc: `A partir de ${priceLabel}/peça nos pacotes. Mais barato do que parece quando você soma tempo, energia e produtos.`,
+                    desc: `A partir de ${priceLabel} por peça no pacote lavar e secar de ${MELHOR.pecas} peças. Quanto maior o pacote, menor o valor de cada peça.`,
                 },
                 {
                     icon: Truck,
@@ -130,8 +119,8 @@ export function PackagesValueV2({
                     desc: "Triagem e cuidado para reduzir manchas, encolhimento e desgaste. Roupa volta pronta para usar.",
                 },
             ],
-            ctaLabel: "Ver pacotes e agendar",
-            ctaHint: "Sem fidelidade. Pagamento na entrega.",
+            ctaLabel: "Ver pacotes e preços",
+            ctaHint: "Sem mensalidade e sem assinatura.",
         },
 
         avulso: {
@@ -156,7 +145,7 @@ export function PackagesValueV2({
                 {
                     icon: Wallet,
                     title: "Custo total maior no mês",
-                    desc: "Quando vira rotina, o avulso costuma sair mais caro do que pacotes com preço por peça otimizado.",
+                    desc: "Para roupa de toda semana, compare o avulso com o valor por peça dos pacotes.",
                 },
                 {
                     icon: Clock,
@@ -165,8 +154,8 @@ export function PackagesValueV2({
                 },
                 {
                     icon: Zap,
-                    title: "Menos prioridade",
-                    desc: "Pacotes tendem a receber atendimento mais consistente por planejamento de operação.",
+                    title: "Um orçamento por vez",
+                    desc: "Cada envio pede um novo orçamento. No pacote, as peças saem do seu saldo.",
                 },
             ],
             ctaLabel: "Quero economizar com pacote",
@@ -210,7 +199,7 @@ export function PackagesValueV2({
                 },
             ],
             ctaLabel: "Quero resolver isso hoje",
-            ctaHint: "Agende e receba no prazo. Sem fidelidade.",
+            ctaHint: "Valor e prazo confirmados antes de fechar.",
         },
     };
 
@@ -350,7 +339,7 @@ export function PackagesValueV2({
                                     Pacote = melhor custo por peça + rotina no eixo
                                 </div>
                                 <div className="mt-2 text-sm text-slate-600">
-                                    A partir de <span className="font-extrabold text-emerald-600">{priceLabel}/peça</span> nos pacotes.
+                                    A partir de <span className="font-extrabold text-emerald-600">{priceLabel} por peça</span> no pacote lavar e secar de {MELHOR.pecas} peças. {VIGENCIA.aviso}
                                 </div>
                             </div>
 
@@ -397,7 +386,7 @@ export function PackagesValueV2({
                                         Experimente sem dor
                                     </div>
                                     <div className="mt-1 text-sm text-slate-600">
-                                        Sem fidelidade e pagamento na entrega. Se você gostar, vira rotina.
+                                        Sem mensalidade e sem assinatura. Se você gostar, vira rotina.
                                     </div>
                                 </div>
 

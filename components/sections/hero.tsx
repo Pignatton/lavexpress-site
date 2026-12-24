@@ -100,7 +100,7 @@ function buildWhatsAppMessage(params: {
 }) {
     const parts: string[] = [];
 
-    parts.push("Olá! Quero agendar coleta na Lavexpress.");
+    parts.push("Olá! Quero pedir um orçamento na Lavexpress.");
     if (params.name?.trim()) parts.push(`Nome: ${params.name.trim()}`);
     if (params.bairroOuCep?.trim()) parts.push(`Região/CEP: ${params.bairroOuCep.trim()}`);
 
@@ -256,7 +256,7 @@ export function Hero() {
                                             text={waMensagem}
                                             phoneE164={BRAND.WHATSAPP_E164}
                                         >
-                                            Agendar minha coleta
+                                            Pedir orçamento
                                         </WhatsAppLink>
                                     </Button>
 
