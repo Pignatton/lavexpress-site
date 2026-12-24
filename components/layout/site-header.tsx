@@ -55,7 +55,7 @@ export function SiteHeader() {
                     <span className="font-heading text-sm tracking-wide">Lavexpress</span> */}
                     <div className="relative h-10 w-32">
                         <Image
-                            src="/imagens/logo colorida.png"
+                            src="/imagens/logo-lavexpress-1280.png"
                             alt="Lavexpress"
                             fill
                             sizes="128px"
@@ -92,7 +92,7 @@ export function SiteHeader() {
                                 <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
                                 <div className="relative h-8 w-28">
                                     <Image
-                                        src="/imagens/logo colorida.png"
+                                        src="/imagens/logo-lavexpress-1280.png"
                                         alt="Lavexpress"
                                         fill
                                         className="object-contain object-left"

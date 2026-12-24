@@ -31,7 +31,7 @@ const BRAND = {
     WHATSAPP_E164: LAVEXPRESS.whatsappE164,
 
     // Ajuste o caminho da sua logo em /public
-    LOGO_SRC: "/imagens/logo colorida.png",
+    LOGO_SRC: "/imagens/logo-lavexpress-1280.png",
 
     // Imagens do hero (ajuste para as suas em /public)
     HERO_IMAGE_MAIN: "/imagens/hero-folded-new.png",
