@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { faseEm, type Fase, type Instantes } from "@/lib/precos";
 
 /**
- * Segunda trava da virada: se a página veio do cache com a fase anterior, ou se
- * ficou aberta durante a troca, busca a versão nova sem o visitante fazer nada.
+ * Segunda trava da virada: se a página ficou aberta durante a troca, ou voltou da
+ * memória do navegador (botão "voltar"), busca a versão nova sozinha.
  */
 export function AtivacaoPrecos({ fase, instantes }: { fase: Fase; instantes: Instantes }) {
     const router = useRouter();
@@ -18,7 +18,7 @@ export function AtivacaoPrecos({ fase, instantes }: { fase: Fase; instantes: Ins
         const conferir = () => {
             const agora = Date.now();
             if (faseEm(agora, limites) !== fase) {
-                // O cache se renova logo depois do primeiro pedido atrasado.
+                // Poucas tentativas: o relógio do aparelho pode estar errado, e vale o do servidor.
                 if (tentativas++ < 6) {
                     router.refresh();
                     relogio = setTimeout(conferir, 3000 * tentativas);
@@ -35,9 +35,11 @@ export function AtivacaoPrecos({ fase, instantes }: { fase: Fase; instantes: Ins
         };
         conferir();
         document.addEventListener("visibilitychange", aoVoltar);
+        window.addEventListener("pageshow", aoVoltar);
         return () => {
             clearTimeout(relogio);
             document.removeEventListener("visibilitychange", aoVoltar);
+            window.removeEventListener("pageshow", aoVoltar);
         };
     }, [router, fase, aviso, inicio]);
     return null;

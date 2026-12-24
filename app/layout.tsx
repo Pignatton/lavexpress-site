@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { connection } from "next/server";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { FloatingBubbles } from "@/components/ui/floating-bubbles";
@@ -23,9 +24,6 @@ const poppins = Poppins({
   variable: "--font-poppins",
   display: "swap",
 });
-
-/** Páginas regeradas a cada minuto: é o que faz a tabela virar sozinha em 04/01/2027. */
-export const revalidate = 60;
 
 export const metadata: Metadata = {
   // Resolve URLs relativas de OG/canonical. Sem isto o Next nao consegue
@@ -66,11 +64,18 @@ export const metadata: Metadata = {
   ...(IS_PREVIEW ? { robots: { index: false, follow: false } } : {}),
 };
 
-export default function RootLayout({
+/**
+ * Toda página é montada no momento da visita, nunca servida de cópia guardada.
+ * É o que garante que ninguém receba preço vencido depois da virada de
+ * 04/01/2027, 9h: com cópia guardada, uma página pouco visitada mostraria a
+ * tabela de 2026 à primeira pessoa que entrasse, mesmo dias depois.
+ */
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
   return (
     <html lang="pt-BR">
       <head>

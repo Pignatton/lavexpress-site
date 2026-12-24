@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { calcularTotal } from "@/lib/calcularEstimativa";
 import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
 import { INSTANTES, avulso, faseEm, precosDaFase } from "@/lib/precos";
-import { instantes } from "@/lib/precos-agora";
+import { faseAgora, instantes } from "@/lib/precos-agora";
 
 const em = (iso: string) => faseEm(Date.parse(iso));
 
@@ -24,6 +24,33 @@ describe("Virada automática, horário de Brasília", () => {
         const env = { PRECOS_INICIO_TESTE: "2020-01-01T00:00:00Z", PRECOS_AVISO_TESTE: "2020-01-01T00:00:00Z" };
         expect(instantes({ ...env, VERCEL_ENV: "production" })).toEqual(INSTANTES);
         expect(instantes({ ...env, VERCEL_ENV: "preview" }).inicio).toBe(env.PRECOS_INICIO_TESTE);
+    });
+});
+
+describe("Recuperação", () => {
+    const antes = Date.parse("2027-01-04T11:00:00Z");
+    const depois = Date.parse("2027-01-04T12:00:00Z");
+    it("PRECOS_FIXAR=2027 liga a tabela nova, inclusive em produção", () => {
+        expect(faseAgora(antes, { PRECOS_FIXAR: "2027", VERCEL_ENV: "production" })).toBe("nova");
+    });
+    it("nenhum outro valor muda a data nem traz 2026 de volta", () => {
+        for (const v of [undefined, "", "2026", "nao"]) {
+            expect(faseAgora(antes, { PRECOS_FIXAR: v, VERCEL_ENV: "production" })).toBe("aviso");
+            expect(faseAgora(depois, { PRECOS_FIXAR: v, VERCEL_ENV: "production" })).toBe("nova");
+        }
+    });
+});
+
+describe("Fuso do servidor não muda a virada", () => {
+    it.each(["UTC", "America/Sao_Paulo", "America/Rio_Branco", "Asia/Tokyo", "Pacific/Kiritimati"])("%s", (fuso) => {
+        const antigo = process.env.TZ;
+        process.env.TZ = fuso;
+        try {
+            expect(em("2027-01-04T11:59:59Z")).toBe("aviso");
+            expect(em("2027-01-04T12:00:00Z")).toBe("nova");
+        } finally {
+            if (antigo === undefined) delete process.env.TZ; else process.env.TZ = antigo;
+        }
     });
 });
 
