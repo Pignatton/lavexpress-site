@@ -7,6 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SERVICES_DETAILS } from "@/lib/catalogo";
+import { avulso, reais, type IdAvulso } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -34,6 +37,12 @@ const ICONS = {
     Wallet,
 };
 
+/** Preços mostrados no topo de cada serviço. */
+const PRECOS_DO_SERVICO: Record<string, IdAvulso[]> = {
+    "lavagem-de-roupas": ["cesto"],
+    "lavagem-de-ternos": ["terno", "blazer", "camisa-social", "vestido-festa"],
+};
+
 type Props = {
     params: Promise<{ slug: string }>;
 };
@@ -47,11 +56,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const service = SERVICES_DETAILS[slug];
 
     if (!service) {
-        return { title: "Serviço não encontrado | Lavexpress" };
+        return { title: "Serviço não encontrado" };
     }
 
     return {
-        title: `${service.title} | Lavexpress`,
+        title: service.title,
+        alternates: { canonical: `/servicos/${slug}` },
         description: service.description,
     };
 }
@@ -137,6 +147,7 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
 }
 
 export default async function ServicePage({ params }: Props) {
+    const precos = precosAgora();
     const { slug } = await params;
     const service = SERVICES_DETAILS[slug];
 
@@ -156,6 +167,7 @@ export default async function ServicePage({ params }: Props) {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* Hero */}
@@ -196,6 +208,26 @@ export default async function ServicePage({ params }: Props) {
                                 <p className="text-lg md:text-xl text-slate-600 mb-6 leading-relaxed text-pretty">
                                     {getHeroSubtitle(service.description)}
                                 </p>
+
+                                {PRECOS_DO_SERVICO[slug] && (
+                                    <div className="mb-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
+                                        <ul className="space-y-2">
+                                            {PRECOS_DO_SERVICO[slug].map((id) => avulso(precos, id)).map((a) => (
+                                                <li key={a.id} className="flex items-baseline justify-between gap-4">
+                                                    <span className="font-semibold text-slate-800">
+                                                        {a.nome}
+                                                        {a.detalhe && <span className="block text-xs font-normal text-slate-500">{a.detalhe}</span>}
+                                                    </span>
+                                                    <span className="shrink-0 font-extrabold text-blue-700">
+                                                        {a.aPartirDe && <span className="mr-1 text-xs font-normal text-slate-500">a partir de</span>}
+                                                        R$ {reais(a.valor)}
+                                                    </span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <p className="mt-3 text-xs text-slate-500">{precos.aviso}</p>
+                                    </div>
+                                )}
 
                                 <div className="flex flex-wrap items-center gap-3 mb-8">
                                     <div className="inline-flex items-center gap-2 text-sm text-slate-600">

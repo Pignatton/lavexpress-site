@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { connection } from "next/server";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { FloatingBubbles } from "@/components/ui/floating-bubbles";
@@ -7,6 +8,7 @@ import { WhatsAppFloatingButton } from "@/components/layout/whatsapp-floating-bu
 import { AttributionBoot } from "@/components/attribution-boot";
 import { SITE_URL } from "@/lib/site-url";
 import { IS_PREVIEW } from "@/lib/ambiente";
+import { precosAgora } from "@/lib/precos-agora";
 import { JsonLd } from "@/components/seo/json-ld";
 import { negocioLocalJsonLd } from "@/lib/negocio-json-ld";
 
@@ -56,17 +58,24 @@ export const metadata: Metadata = {
     siteName: "Lavexpress",
   },
   icons: {
-    icon: "/imagens/favcon.ico",
+    icon: "/imagens/favicon-96.png",
   },
   // Prévia de teste (Vercel preview) nunca é indexada. Produção não é afetada.
   ...(IS_PREVIEW ? { robots: { index: false, follow: false } } : {}),
 };
 
-export default function RootLayout({
+/**
+ * Toda página é montada no momento da visita, nunca servida de cópia guardada.
+ * É o que garante que ninguém receba preço vencido depois da virada de
+ * 04/01/2027, 9h: com cópia guardada, uma página pouco visitada mostraria a
+ * tabela de 2026 à primeira pessoa que entrasse, mesmo dias depois.
+ */
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
   return (
     <html lang="pt-BR">
       <head>
@@ -102,7 +111,7 @@ export default function RootLayout({
             role="status"
             style={{ position: "sticky", top: 0, zIndex: 1000, background: "#B45309", color: "#fff", textAlign: "center", padding: "6px 12px", fontSize: 14, fontWeight: 600 }}
           >
-            AMBIENTE DE TESTE — prévia das correções de texto, não publicada. Não use para atendimento.
+            AMBIENTE DE TESTE, não publicado. Mostrando a tabela {precosAgora().ano}. Não use para atendimento.
           </div>
         )}
         <JsonLd dados={negocioLocalJsonLd()} />

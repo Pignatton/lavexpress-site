@@ -1,68 +1,4 @@
-export const TABELA_PRECOS = [
-    { nome: "Avental de Raspa", valor: 10.00, prazo: 3 },
-    { nome: "Bandeiras", valor: 15.00, prazo: 5 },
-    { nome: "Beca", valor: 30.00, prazo: 2 },
-    { nome: "Bermuda", valor: 10.00, prazo: 2 },
-    { nome: "Blazer", valor: 35.00, prazo: 3 },
-    { nome: "Blazer (Só Passar)", valor: 20.00, prazo: 2 },
-    { nome: "Blusa (a partir)", valor: 15.00, prazo: 2 },
-    { nome: "Blusão de Raspa", valor: 20.00, prazo: 3 },
-    { nome: "Bolsa para Roupas", valor: 55.00, prazo: 1 },
-    { nome: "Boné", valor: 15.00, prazo: 5 },
-    { nome: "Calça Jeans", valor: 15.00, prazo: 2 },
-    { nome: "Calça Social", valor: 25.00, prazo: 3 },
-    { nome: "Camisa", valor: 12.00, prazo: 2 },
-    { nome: "Camisa de Malha (Só Passar)", valor: 8.00, prazo: 3 },
-    { nome: "Camisa Polo", valor: 12.00, prazo: 2 },
-    { nome: "Camisa Social Manga Curta", valor: 15.00, prazo: 3 },
-    { nome: "Camisa Social Manga Longa", valor: 18.00, prazo: 3 },
-    { nome: "Camisa Social (Só Passar)", valor: 10.00, prazo: 2 },
-    { nome: "Capa Cadeira de Festa", valor: 10.00, prazo: 5 },
-    { nome: "Casacos (a partir)", valor: 70.00, prazo: 4 },
-    { nome: "Cortinas (a partir)", valor: 55.00, prazo: 7 },
-    { nome: "Edredom Casal", valor: 50.00, prazo: 2 },
-    { nome: "Edredom Queen", valor: 55.00, prazo: 2 },
-    { nome: "Edredom Solteiro", valor: 45.00, prazo: 2 },
-    { nome: "Jaleco", valor: 25.00, prazo: 3 },
-    { nome: "Jaqueta de Couro", valor: 75.00, prazo: 7 },
-    { nome: "Jaquetas Simples", valor: 45.00, prazo: 2 },
-    { nome: "Lençol (Lavar/Secar/Passar)", valor: 15.00, prazo: 1 },
-    // Tapete: fora do catálogo até o serviço ser confirmado.
-    { nome: "Tênis", valor: 50.00, prazo: 5 },
-    { nome: "Terno Completo", valor: 48.00, prazo: 3 },
-    { nome: "Toalha de Banho", valor: 10.00, prazo: 2 },
-    { nome: "Vestido de Festa", valor: 90.00, prazo: 3 },
-    { nome: "Vestido Simples (a partir)", valor: 65.00, prazo: 4 },
-];
-
-export const PACOTES = {
-    lavarSecar: [
-        { pecas: 60, valor: 365.00, porPeca: 6.08 },
-        { pecas: 80, valor: 430.00, porPeca: 5.38 },
-        { pecas: 120, valor: 590.00, porPeca: 4.92 },
-        { pecas: 160, valor: 730.00, porPeca: 4.56 },
-        { pecas: 215, valor: 945.00, porPeca: 4.40 },
-        { pecas: 245, valor: 1065.00, porPeca: 4.35 },
-        { pecas: 280, valor: 1195.00, porPeca: 4.27 },
-        { pecas: 360, valor: 1450.00, porPeca: 4.03 },
-    ],
-    lavarSecarPassar: [
-        { pecas: 40, valor: 360.00, porPeca: 9.00 },
-        { pecas: 60, valor: 435.00, porPeca: 7.25 },
-        { pecas: 90, valor: 570.00, porPeca: 6.33 },
-        { pecas: 120, valor: 710.00, porPeca: 5.92 },
-        { pecas: 160, valor: 885.00, porPeca: 5.53 },
-        { pecas: 200, valor: 1045.00, porPeca: 5.22 },
-        { pecas: 240, valor: 1155.00, porPeca: 4.81 },
-        { pecas: 320, valor: 1410.00, porPeca: 4.41 },
-    ],
-    passar: [
-        { pecas: 40, valor: 320.00, porPeca: 8.00 },
-        { pecas: 60, valor: 390.00, porPeca: 6.50 },
-        { pecas: 90, valor: 510.00, porPeca: 5.67 },
-        { pecas: 120, valor: 640.00, porPeca: 5.33 },
-    ]
-};
+// Preços: só em lib/precos.ts. Este arquivo tem apenas os textos dos serviços.
 
 export const SERVICES_DETAILS: Record<string, {
     title: string;
@@ -84,7 +20,7 @@ export const SERVICES_DETAILS: Record<string, {
         description: "Você recebe um cesto exclusivo, coloca suas roupas do dia a dia, e nós cuidamos de todo o processo. Atenção: O cliente decide a separação das peças. Se colocar tudo junto no cesto, lavaremos tudo junto (responsabilidade do cliente sobre mistura de cores).",
         benefits: [
             { title: "Economia de Tempo", description: "Você não perde horas lavando roupa. Deixe isso com a gente.", icon: "Clock" },
-            { title: "Custo Inteligente", description: "Mais barato que serviço avulso. Padrão profissional com economia.", icon: "Wallet" },
+            { title: "Valor por cesto", description: "O valor é por cesto, e não peça por peça.", icon: "Wallet" },
             { title: "Atendimento no balcão", description: "Traga à loja em Jardim Camburi. Coleta e entrega: consulte as condições.", icon: "Truck" }
         ],
         included: [
@@ -204,7 +140,6 @@ export const SERVICES_DETAILS: Record<string, {
         ],
         faq: [
             { question: "E a retirada e a instalação da cortina?", answer: "Fale com a gente no WhatsApp antes para combinar como a cortina chega e volta." },
-
         ],
         ctaText: "Orçar Lavagem de Casa"
     },

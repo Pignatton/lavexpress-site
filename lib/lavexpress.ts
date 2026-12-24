@@ -97,8 +97,7 @@ export const LAVEXPRESS = {
      * tabela de peças avulsas.
      *
      * ⚠️ Isto NÃO é uma lista de serviços recusados. Terno, blazer e couro são
-     * atendidos e têm preço próprio em `catalogo.ts` (Terno Completo R$ 48,00,
-     * Blazer R$ 35,00, Jaqueta de Couro R$ 75,00). O nome anterior do campo era
+     * atendidos e têm preço próprio em `lib/precos.ts`. O nome anterior do campo era
      * `exclusions`, o que fazia a lista ser lida como "não fazemos" — inclusive
      * por quem auditou o site. O nome atual diz o que a lista é.
      *
@@ -107,10 +106,11 @@ export const LAVEXPRESS = {
      * operação não executa.
      */
     foraDosPacotes: [
-        "Edredons especiais (avaliar caso a caso)",
+        "Edredons e cobertores",
         "Ternos e blazers",
         "Vestidos de festa",
-        "Peças delicadas que não podem ir à máquina",
+        "Cortinas, tapetes e tênis",
+        "Peças que não vão à máquina",
     ],
     /**
      * Regras dos pacotes (tabela de preços 2027) — fonte única dos textos que
@@ -133,6 +133,6 @@ export const LAVEXPRESS = {
     regrasPacotes: {
         validadeDias: 90,
         exclusoes:
-            "Os pacotes não incluem edredons, ternos, vestidos de festa e peças que não podem ir à máquina.",
+            "Os pacotes não incluem edredons, cobertores, ternos, blazers, vestidos de festa, cortinas, tapetes, tênis e peças que não vão à máquina.",
     },
 } as const;

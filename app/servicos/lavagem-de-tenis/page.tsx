@@ -6,6 +6,9 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
+import { avulso, reais } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -21,6 +24,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/servicos/lavagem-de-tenis" },
     title: "Lavagem de Tênis em Vitória",
     description:
         "Mande uma foto do par pelo WhatsApp: avaliamos o material e o estado e passamos o orçamento antes de fechar. Lavexpress, Jardim Camburi.",
@@ -51,6 +55,7 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function SneakersPage() {
+    const precos = precosAgora();
     const waAgendar = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
         text:
@@ -66,6 +71,7 @@ export default function SneakersPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
@@ -149,7 +155,7 @@ export default function SneakersPage() {
                                         asChild
                                     >
                                         <WhatsAppLink href={waAgendar} target="_blank" rel="noreferrer">
-                                            <span className="hidden sm:inline">Agendar coleta</span>
+                                            <span className="hidden sm:inline">Pedir orçamento</span>
                                             <span className="sm:hidden">Agendar</span>
                                             <ArrowRight className="ml-2 h-5 w-5" />
                                         </WhatsAppLink>
@@ -197,15 +203,15 @@ export default function SneakersPage() {
                                     {/* Price Tag Overlay */}
                                     <div className="absolute bottom-3 right-3 md:bottom-6 md:right-6 bg-white/95 backdrop-blur rounded-xl md:rounded-2xl p-3 md:p-4 shadow-xl border border-slate-100 max-w-[180px] md:max-w-[240px]">
                                         <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">
-                                            A partir de
+                                            O par
                                         </div>
                                         <div className="flex items-baseline gap-1">
                                             <span className="text-xs md:text-sm font-bold text-slate-400">R$</span>
-                                            <span className="text-3xl md:text-4xl font-extrabold text-slate-900">50</span>
+                                            <span className="text-3xl md:text-4xl font-extrabold text-slate-900">{reais(avulso(precos, "tenis").valor)}</span>
                                             <span className="text-xs md:text-sm font-bold text-slate-400">,00</span>
                                         </div>
                                         <div className="mt-1.5 md:mt-2 text-[10px] md:text-xs text-slate-600 font-semibold leading-tight">
-                                            Valor varia por material/estado.
+                                            Avaliamos o par antes de fechar. {precos.aviso}
                                         </div>
                                     </div>
                                 </div>
@@ -321,7 +327,7 @@ export default function SneakersPage() {
                                         asChild
                                     >
                                         <WhatsAppLink href={waAgendar} target="_blank" rel="noreferrer">
-                                            Agendar coleta
+                                            Pedir orçamento
                                             <ArrowRight className="ml-2 h-4 w-4" />
                                         </WhatsAppLink>
                                     </Button>

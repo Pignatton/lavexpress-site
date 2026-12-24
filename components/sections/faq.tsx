@@ -7,14 +7,17 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle, Clock, Wallet, ShieldCheck, Sparkles } from "lucide-react";
 import { LAVEXPRESS } from "@/lib/lavexpress";
+import { avulso, melhorFaixa, reais, type Precos } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 
-const FAQS = [
+const perguntas = (precos: Precos) => {
+    const MELHOR = melhorFaixa(precos.pacotes.lavarSecar);
+    return [
     {
         icon: Wallet,
         question: "Lavar na lavanderia não sai muito caro?",
-        answer: "Essa é a maior surpresa dos nossos clientes: na ponta do lápis, sai mais barato. Quando você soma o custo de sabão de qualidade, amaciante, tira-manchas, água, energia elétrica, manutenção da máquina e, principalmente, o valor do seu tempo, lavar em casa custa caro. Nossos Pacotes Lavexpress reduzem o custo por peça para centavos, com resultado profissional.",
+        answer: `Depende da sua rotina. No avulso você paga só pelo que trouxer: o cesto lavar + secar custa R$ ${reais(avulso(precos, "cesto").valor)}. Para roupa de toda semana, os pacotes têm valor por peça menor nas quantidades maiores: chega a R$ ${reais(MELHOR.porPeca)} por peça no pacote lavar e secar de ${MELHOR.pecas} peças. Ao comparar, some também água, energia, produtos e o tempo que você gasta em casa. ${precos.aviso}`,
     },
     {
         icon: Clock,
@@ -40,8 +43,9 @@ const FAQS = [
         answer: "Se acontecer qualquer problema com uma peça, fale com a gente pelo WhatsApp. Avaliamos cada caso diretamente com você.",
     },
 ];
+};
 
-export function Faq() {
+export function Faq({ precos }: { precos: Precos }) {
     return (
         <section className="bg-slate-50 py-16 md:py-24">
             <div className="container mx-auto px-4 md:px-6">
@@ -61,7 +65,7 @@ export function Faq() {
                 {/* FAQ Grid/List */}
                 <div className="mx-auto max-w-3xl">
                     <Accordion type="single" collapsible className="w-full space-y-4">
-                        {FAQS.map((faq, index) => {
+                        {perguntas(precos).map((faq, index) => {
                             const Icon = faq.icon;
                             return (
                                 <AccordionItem

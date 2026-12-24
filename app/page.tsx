@@ -12,17 +12,22 @@ import { PackagesValueV2 } from "@/components/sections/packages-value-v2";
 import { SocialProofGoogle } from "@/components/sections/social-proof-google";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { Faq } from "@/components/sections/faq";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Lavanderia em Jardim Camburi, Vitória/ES | Lavexpress",
   description: "Lavanderia em Jardim Camburi, Vitória (ES): lavamos, secamos e passamos. Pacotes por peça, passadoria, tênis, cortinas e edredons. Orçamento no WhatsApp.",
 };
 
 export default function HomePage() {
+  const precos = precosAgora();
   return (
     <>
       <SiteHeader />
+      <ViradaPrecos />
       <main>
         <Hero />
         <WhyLavexpress />
@@ -31,12 +36,12 @@ export default function HomePage() {
         <ServicesGrid />
         <StoreHighlights />
         <LifeQuality />
-        <PackagesValueV2 />
+        <PackagesValueV2 precos={precos} />
 
         <SocialProofGoogle />
         <BeforeAfter />
         <div id="faq">
-          <Faq />
+          <Faq precos={precos} />
         </div>
       </main>
       <SiteFooter />

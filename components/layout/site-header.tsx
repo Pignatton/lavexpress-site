@@ -40,7 +40,7 @@ const NAV_MOBILE: NavItem[] = [
     { href: "/#servicos", label: "Serviços" },
     { href: "/pacotes", label: "Pacotes Lavexpress" },
     { href: "/empresas", label: "Empresas e Uniformes" },
-    { href: "/agendamento", label: "Agendar Coleta" },
+    { href: "/agendamento", label: "Simular preços" },
     { href: "/servicos/lavagem-de-ternos", label: "Ternos e Roupas Sociais" },
     { href: "/sobre", label: "Sobre Nós" },
     { href: "/contato", label: "Contato" },
@@ -55,9 +55,10 @@ export function SiteHeader() {
                     <span className="font-heading text-sm tracking-wide">Lavexpress</span> */}
                     <div className="relative h-10 w-32">
                         <Image
-                            src="/imagens/logo colorida.png"
+                            src="/imagens/logo-lavexpress-1280.png"
                             alt="Lavexpress"
                             fill
+                            sizes="128px"
                             className="object-contain object-left"
                             priority
                         />
@@ -91,7 +92,7 @@ export function SiteHeader() {
                                 <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
                                 <div className="relative h-8 w-28">
                                     <Image
-                                        src="/imagens/logo colorida.png"
+                                        src="/imagens/logo-lavexpress-1280.png"
                                         alt="Lavexpress"
                                         fill
                                         className="object-contain object-left"

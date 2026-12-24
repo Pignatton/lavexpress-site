@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/site-url";
  * FICOU DE FORA, de propósito:
  * - `aggregateRating`: nota de terceiros publicada pela própria empresa não
  *   gera estrela e contraria as diretrizes do Google.
- * - `priceRange`: a tabela 2027 só entra no dia D.
+ * - preços: ficam no catálogo de ofertas de /pacotes (lib/ofertas-json-ld.ts).
  * - coleta/entrega e prazos: não confirmados.
  *
  * Quando o ramo `melhorias/imagens-seo-conversao` entrar, este objeto substitui

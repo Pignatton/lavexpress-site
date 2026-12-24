@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { Faq } from "@/components/sections/faq";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { LAVEXPRESS } from "@/lib/lavexpress";
@@ -20,7 +22,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Contato | Lavexpress Lavanderia",
+    alternates: { canonical: "/contato" },
+    title: "Contato",
     description:
         "Fale com a Lavexpress. Atendimento via WhatsApp, endereço em Jardim Camburi e horários de funcionamento.",
 };
@@ -141,6 +144,7 @@ export default function ContatoPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50">
                 {/* HERO */}
@@ -290,7 +294,7 @@ export default function ContatoPage() {
 
                 {/* FAQ */}
                 <section className="py-16 bg-white">
-                    <Faq />
+                    <Faq precos={precosAgora()} />
                 </section>
             </main>
 

@@ -22,11 +22,11 @@ export function SiteFooter() {
                         <Link href="/" className="block w-fit">
                             <div className="relative h-12 w-48">
                                 <Image
-                                    src="/imagens/logo colorida.png"
+                                    src="/imagens/logo-lavexpress-1280.png"
                                     alt="Lavexpress Logo"
                                     fill
                                     className="object-contain object-left"
-                                    priority
+                                    sizes="192px"
                                 />
                             </div>
                         </Link>
@@ -80,7 +80,7 @@ export function SiteFooter() {
                             </li>
                             <li>
                                 <Link href="/agendamento" className="hover:text-emerald-600 transition-colors inline-flex items-center gap-1">
-                                    Agendar Coleta
+                                    Simular preços
                                 </Link>
                             </li>
                             <li>

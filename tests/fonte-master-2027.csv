@@ -1,0 +1,41 @@
+Serviço;Modalidade;Quantidade de peças;Valor total (R$);A partir de?;Valor equivalente por peça (R$)
+Pacote Lavar + Secar;Lavar + Secar;60;425;não;7,08
+Pacote Lavar + Secar;Lavar + Secar;80;500;não;6,25
+Pacote Lavar + Secar;Lavar + Secar;120;685;não;5,71
+Pacote Lavar + Secar;Lavar + Secar;160;850;não;5,31
+Pacote Lavar + Secar;Lavar + Secar;215;1100;não;5,12
+Pacote Lavar + Secar;Lavar + Secar;245;1240;não;5,06
+Pacote Lavar + Secar;Lavar + Secar;280;1390;não;4,96
+Pacote Lavar + Secar;Lavar + Secar;360;1690;não;4,69
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;40;420;não;10,5
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;60;505;não;8,42
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;90;665;não;7,39
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;120;825;não;6,88
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;160;1030;não;6,44
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;200;1215;não;6,08
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;240;1345;não;5,6
+Pacote Lavar + Secar + Passar;Lavar + Secar + Passar;320;1645;não;5,14
+Pacote Somente Passar;Somente Passar;40;375;não;9,38
+Pacote Somente Passar;Somente Passar;60;455;não;7,58
+Pacote Somente Passar;Somente Passar;90;595;não;6,61
+Pacote Somente Passar;Somente Passar;120;745;não;6,21
+Cesto lavar + secar;Lavar + Secar;;65;não;
+Camisa social;A definir se inclui passar;;18;não;
+Calça jeans;A definir se inclui passar;;18;não;
+Blazer;A definir se inclui passar;;40;não;
+Terno;A definir se inclui passar;;55;não;
+Vestido simples;Avulso;;55;sim;
+Vestido de festa;Avulso;;100;sim;
+Lençol;Lavar, secar e passar;;18;não;
+Edredom solteiro;Avulso;;50;não;
+Edredom casal;Avulso;;60;não;
+Edredom queen;Avulso;;65;não;
+Edredom king;Avulso;;65;não;
+Cortina;Avulso;;65;sim;
+Cortina dupla;Avulso;;80;não;
+Tênis e calçados;Avulso;;60;não;
+Jaqueta;Avulso;;70;não;
+Jaqueta de couro;Avulso;;80;não;
+Sobretudo;Avulso;;80;não;
+Camisa de malha;Somente passar;;10;não;
+Blazer;Somente passar;;25;não;
