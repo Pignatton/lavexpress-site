@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     siteName: "Lavexpress",
   },
   icons: {
-    icon: "/imagens/favcon.ico",
+    icon: "/imagens/favicon-96.png",
   },
   // Prévia de teste (Vercel preview) nunca é indexada. Produção não é afetada.
   ...(IS_PREVIEW ? { robots: { index: false, follow: false } } : {}),

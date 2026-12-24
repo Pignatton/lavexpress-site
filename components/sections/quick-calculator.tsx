@@ -86,6 +86,7 @@ export function QuickCalculator({ precos }: { precos: Precos }) {
                                                 variant="outline"
                                                 size="icon"
                                                 className="h-8 w-8 rounded-full"
+                                                aria-label={`Diminuir ${nomeCompleto(item)}`}
                                                 onClick={() => updateQuantity(item.id, -1)}
                                                 disabled={!quantities[item.id]}
                                             >
@@ -96,6 +97,7 @@ export function QuickCalculator({ precos }: { precos: Precos }) {
                                                 variant="outline"
                                                 size="icon"
                                                 className="h-8 w-8 rounded-full"
+                                                aria-label={`Aumentar ${nomeCompleto(item)}`}
                                                 onClick={() => updateQuantity(item.id, 1)}
                                             >
                                                 <Plus className="h-3 w-3" />

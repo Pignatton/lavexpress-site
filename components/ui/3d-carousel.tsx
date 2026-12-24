@@ -137,7 +137,7 @@ const Carousel = memo(
                         >
                             <motion.img
                                 src={imgUrl}
-                                alt={`keyword_${i} ${imgUrl}`}
+                                alt=""
                                 layoutId={`img-${imgUrl}`}
                                 className="pointer-events-none w-full rounded-xl object-cover aspect-square shadow-xl border-2 border-white/10"
                                 initial={{ filter: "blur(4px)" }}
@@ -156,16 +156,16 @@ const Carousel = memo(
 Carousel.displayName = "Carousel";
 
 const laundryImages = [
-    "/images/carousel_comforter.png", // Generated: Edredom
-    "/images/carousel_sneakers.png", // Generated: Tênis
-    "/images/carousel_towels.png", // Generated: Toalhas
-    "/images/carousel_folded_shirts.png", // Generated: Camisetas
-    "/images/carousel_ironing.png", // Generated: Ferro de passar
-    "/images/carousel_washing_machine.png", // Generated: Máquina de lavar
-    "/images/carousel_basket.png", // Generated: Cesto de roupas
-    "/images/carousel_delicate.png", // Generated: Tecido delicado
-    "/images/carousel_hangers.png", // Generated: Cabides
-    "/images/carousel_detergent.png", // Generated: Detergente
+    "/images/leves/carousel_comforter.webp", // Generated: Edredom
+    "/images/leves/carousel_sneakers.webp", // Generated: Tênis
+    "/images/leves/carousel_towels.webp", // Generated: Toalhas
+    "/images/leves/carousel_folded_shirts.webp", // Generated: Camisetas
+    "/images/leves/carousel_ironing.webp", // Generated: Ferro de passar
+    "/images/leves/carousel_washing_machine.webp", // Generated: Máquina de lavar
+    "/images/leves/carousel_basket.webp", // Generated: Cesto de roupas
+    "/images/leves/carousel_delicate.webp", // Generated: Tecido delicado
+    "/images/leves/carousel_hangers.webp", // Generated: Cabides
+    "/images/leves/carousel_detergent.webp", // Generated: Detergente
 ];
 
 export function ThreeDPhotoCarousel() {
