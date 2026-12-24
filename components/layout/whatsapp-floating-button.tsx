@@ -53,7 +53,7 @@ export function WhatsAppFloatingButton() {
                         alt="Atendente Lavexpress"
                         fill
                         className="object-cover"
-                        priority
+                        sizes="80px"
                     />
                 </div>
 

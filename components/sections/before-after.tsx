@@ -83,7 +83,7 @@ export function BeforeAfter() {
                                 alt="Roupa Limpa"
                                 fill
                                 className="object-cover"
-                                priority
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                             />
                             <div className="absolute bottom-6 right-6 rounded-lg bg-emerald-500/90 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm">
                                 LIMPO
@@ -100,7 +100,7 @@ export function BeforeAfter() {
                                 alt="Roupa Suja"
                                 fill
                                 className="object-cover"
-                                priority
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                             />
                             <div className="absolute bottom-6 left-6 rounded-lg bg-slate-900/80 px-4 py-2 text-sm font-bold text-white backdrop-blur-sm">
                                 SUJO

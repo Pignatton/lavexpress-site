@@ -26,7 +26,7 @@ export function SiteFooter() {
                                     alt="Lavexpress Logo"
                                     fill
                                     className="object-contain object-left"
-                                    priority
+                                    sizes="192px"
                                 />
                             </div>
                         </Link>

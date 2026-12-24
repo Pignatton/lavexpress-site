@@ -274,6 +274,7 @@ export default function PassadoriaPage() {
                                         alt="Roupas perfeitamente passadas"
                                         width={800}
                                         height={600}
+                                        sizes="(min-width: 1024px) 50vw, 100vw"
                                         className="w-full h-auto object-cover"
                                         priority
                                     />

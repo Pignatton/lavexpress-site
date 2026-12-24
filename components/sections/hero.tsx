@@ -149,7 +149,10 @@ export function Hero() {
                                     alt="Lavexpress Lavanderia"
                                     width={560}
                                     height={280}
+                                    // Imagem principal da página: vai na frente das demais.
                                     priority
+                                    fetchPriority="high"
+                                    sizes="(min-width: 1024px) 363px, (min-width: 768px) 327px, 254px"
                                     className="h-28 w-auto object-contain md:h-36 lg:h-40 drop-shadow-2xl"
                                 />
                             </div>
@@ -288,8 +291,10 @@ export function Hero() {
                                     alt="Roupas impecáveis com padrão Lavexpress"
                                     width={900}
                                     height={700}
+                                    sizes="(min-width: 1024px) 560px, (min-width: 640px) 100vw, 420px"
                                     className="h-[420px] w-full object-cover"
-                                    priority
+                                    // Sem "priority": no celular ela fica abaixo da dobra e disputava rede com a logo.
+                                    loading="eager"
                                 />
 
                                 {/* Selo */}

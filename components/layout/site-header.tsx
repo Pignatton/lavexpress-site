@@ -58,6 +58,7 @@ export function SiteHeader() {
                             src="/imagens/logo colorida.png"
                             alt="Lavexpress"
                             fill
+                            sizes="128px"
                             className="object-contain object-left"
                             priority
                         />

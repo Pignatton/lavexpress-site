@@ -136,6 +136,8 @@ const Carousel = memo(
                             onClick={() => handleClick(imgUrl, i)}
                         >
                             <motion.img
+                                loading="lazy"
+                                decoding="async"
                                 src={imgUrl}
                                 alt=""
                                 layoutId={`img-${imgUrl}`}
