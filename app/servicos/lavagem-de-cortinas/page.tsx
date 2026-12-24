@@ -90,12 +90,12 @@ export default function CortinasPage() {
                   </div>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
                   Cortinas limpas,{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">
                     sem trabalho para você
                   </span>
-                </h2>
+                </h1>
 
                 <p className="text-lg text-slate-600 leading-relaxed mb-8">
                   Cortina é grande e pesada para lavar em casa. A Lavexpress lava para você,{" "}
