@@ -6,9 +6,7 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { avulso, reais } from "@/lib/precos";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
+import { PRECOS, avulso, reais } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -48,7 +46,7 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
 }
 
 export default function CortinasPage() {
-  const precos = precosAgora();
+  const precos = PRECOS;
   const CORTINA = avulso(precos, "cortina");
   const CORTINA_DUPLA = avulso(precos, "cortina-dupla");
   const waAgendar = buildWhatsAppLink({
@@ -62,7 +60,6 @@ export default function CortinasPage() {
   return (
     <>
       <SiteHeader />
-      <ViradaPrecos />
 
       <main className="min-h-screen bg-slate-50/50">
         {/* CORTINAS (HERO) */}

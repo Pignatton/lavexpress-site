@@ -112,12 +112,6 @@ export function QuickCalculator({ precos }: { precos: Precos }) {
                                     <span className="text-sm text-slate-600">Total estimado</span>
                                     <span className="text-2xl font-bold text-slate-900">{formatarMoeda(total)}</span>
                                 </div>
-                                {precos.proxima && totalItems > 0 && (
-                                    <div className="mb-3 flex items-center justify-between text-sm font-semibold text-emerald-700">
-                                        <span>A partir de 04/01/2027</span>
-                                        <span>{formatarMoeda(calcularTotal(precos.proxima, quantities))}</span>
-                                    </div>
-                                )}
                                 <p className="mb-3 text-xs text-slate-500">{precos.aviso}</p>
                                 <Button
                                     className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-green-600 hover:brightness-110 shadow-lg shadow-blue-600/20"

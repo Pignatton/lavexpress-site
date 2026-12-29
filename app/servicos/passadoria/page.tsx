@@ -6,9 +6,7 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { melhorFaixa, reais } from "@/lib/precos";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
+import { PRECOS, melhorFaixa, reais } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -55,7 +53,7 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function PassadoriaPage() {
-    const precos = precosAgora();
+    const precos = PRECOS;
     // Menor valor por peça: exibir sempre junto da quantidade em que ele vale.
     const SO_PASSAR = melhorFaixa(precos.pacotes.passar);
     const COMPLETO = melhorFaixa(precos.pacotes.lavarSecarPassar);
@@ -87,7 +85,6 @@ export default function PassadoriaPage() {
     return (
         <>
             <SiteHeader />
-            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
