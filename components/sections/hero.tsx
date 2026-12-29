@@ -31,7 +31,7 @@ const BRAND = {
     WHATSAPP_E164: LAVEXPRESS.whatsappE164,
 
     // Ajuste o caminho da sua logo em /public
-    LOGO_SRC: "/imagens/logo colorida.png",
+    LOGO_SRC: "/imagens/logo-lavexpress-1280.png",
 
     // Imagens do hero (ajuste para as suas em /public)
     HERO_IMAGE_MAIN: "/imagens/hero-folded-new.png",
@@ -100,7 +100,7 @@ function buildWhatsAppMessage(params: {
 }) {
     const parts: string[] = [];
 
-    parts.push("Olá! Quero agendar coleta na Lavexpress.");
+    parts.push("Olá! Quero pedir um orçamento na Lavexpress.");
     if (params.name?.trim()) parts.push(`Nome: ${params.name.trim()}`);
     if (params.bairroOuCep?.trim()) parts.push(`Região/CEP: ${params.bairroOuCep.trim()}`);
 
@@ -149,7 +149,10 @@ export function Hero() {
                                     alt="Lavexpress Lavanderia"
                                     width={560}
                                     height={280}
+                                    // Imagem principal da página: vai na frente das demais.
                                     priority
+                                    fetchPriority="high"
+                                    sizes="(min-width: 1024px) 363px, (min-width: 768px) 327px, 254px"
                                     className="h-28 w-auto object-contain md:h-36 lg:h-40 drop-shadow-2xl"
                                 />
                             </div>
@@ -256,7 +259,7 @@ export function Hero() {
                                             text={waMensagem}
                                             phoneE164={BRAND.WHATSAPP_E164}
                                         >
-                                            Agendar minha coleta
+                                            Pedir orçamento
                                         </WhatsAppLink>
                                     </Button>
 
@@ -288,8 +291,10 @@ export function Hero() {
                                     alt="Roupas impecáveis com padrão Lavexpress"
                                     width={900}
                                     height={700}
+                                    sizes="(min-width: 1024px) 560px, (min-width: 640px) 100vw, 420px"
                                     className="h-[420px] w-full object-cover"
-                                    priority
+                                    // Sem "priority": no celular ela fica abaixo da dobra e disputava rede com a logo.
+                                    loading="eager"
                                 />
 
                                 {/* Selo */}

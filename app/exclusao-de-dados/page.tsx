@@ -8,6 +8,7 @@ import { LAVEXPRESS } from "@/lib/lavexpress";
 const ATUALIZADO_EM = "21 de novembro de 2026";
 
 export const metadata = {
+    alternates: { canonical: "/exclusao-de-dados" },
     title: "Exclusão de Dados",
     description: "Como pedir a exclusão dos seus dados tratados no atendimento pelo WhatsApp da Lavexpress Lavanderia.",
 };

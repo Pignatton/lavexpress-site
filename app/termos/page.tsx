@@ -14,7 +14,8 @@ import { LAVEXPRESS } from "@/lib/lavexpress";
 const ATUALIZADO_EM = "23 de novembro de 2026";
 
 export const metadata = {
-    title: "Termos de Uso e Privacidade | Lavexpress",
+    alternates: { canonical: "/termos" },
+    title: "Termos de Uso e Privacidade",
     description: "Política de privacidade, termos de serviço e condições de uso da Lavexpress Lavanderia.",
 };
 

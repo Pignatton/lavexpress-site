@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { PACOTES } from "@/lib/catalogo";
+import { melhorFaixa, reais, type Pacote } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
+import { NovaTabela } from "@/components/sections/nova-tabela";
+import { TabelaAvulsos } from "@/components/sections/tabela-avulsos";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -22,7 +28,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Pacotes de lavanderia por peça",
+    alternates: { canonical: "/pacotes" },
+    title: "Pacotes de lavanderia por peça: preços e tamanhos",
     description:
         "Pacotes Lavexpress com quantidade definida de peças, válidos por 90 dias: lavar e secar ou lavar, secar e passar. Jardim Camburi, Vitória.",
 };
@@ -42,11 +49,8 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
     );
 }
 
-function formatBRL(n: number) {
-    return n.toFixed(2).replace(".", ",");
-}
 
-type PackageItem = { pecas: number; valor: number; porPeca: number };
+
 
 function PackageCard({
     title,
@@ -60,14 +64,13 @@ function PackageCard({
     title: string;
     description: string;
     profileLine: string;
-    items: PackageItem[];
+    items: Pacote[];
     color: "blue" | "green" | "slate";
     badge?: string;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     icon: any;
 }) {
-    const bestValue = items.reduce((prev, current) => (prev.porPeca < current.porPeca ? prev : current));
-    const topRows = items.slice(0, 5);
+    const bestValue = melhorFaixa(items);
 
     const colorStyles = {
         blue: {
@@ -105,7 +108,7 @@ function PackageCard({
 
     const wa = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
-        text: `Olá! Quero contratar o pacote ${title}. Pode me orientar com disponibilidade de coleta e como funciona?`,
+        text: `Olá! Quero contratar o pacote ${title}. Uso cerca de ___ peças por semana. Qual tamanho combina com a minha rotina?`,
     });
 
     return (
@@ -147,13 +150,13 @@ function PackageCard({
                     <div className={`absolute inset-0 opacity-[0.04] bg-gradient-to-br ${s.gradient}`} />
                     <div className="relative">
                         <div className="text-xs font-extrabold text-slate-400 uppercase tracking-widest">
-                            Melhor custo por peça (neste pacote)
+                            Menor valor por peça
                         </div>
                         <div className="mt-2 flex items-baseline justify-between gap-4">
                             <div className="flex items-baseline gap-2">
                                 <span className="text-sm font-extrabold text-slate-400">R$</span>
                                 <span className={`text-5xl font-extrabold tracking-tight ${s.text}`}>
-                                    {formatBRL(bestValue.porPeca)}
+                                    {reais(bestValue.porPeca)}
                                 </span>
                                 <span className="text-sm font-extrabold text-slate-500">/peça</span>
                             </div>
@@ -183,12 +186,12 @@ function PackageCard({
             {/* body */}
             <div className="p-6 md:p-8">
                 <div className="flex items-center justify-between">
-                    <div className="text-sm font-extrabold text-slate-900">Tabelas mais escolhidas</div>
-                    <div className="text-xs font-semibold text-slate-500">Escolha no WhatsApp</div>
+                    <div className="text-sm font-extrabold text-slate-900">Todos os tamanhos</div>
+                    <div className="text-xs font-semibold text-slate-500">valor total e por peça</div>
                 </div>
 
                 <div className="mt-4 space-y-3">
-                    {topRows.map((item) => (
+                    {items.map((item) => (
                         <div
                             key={item.pecas}
                             className="flex items-center justify-between rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-sm"
@@ -200,10 +203,10 @@ function PackageCard({
 
                             <div className="text-right">
                                 <div className="font-extrabold text-slate-900">
-                                    R$ {formatBRL(item.valor)}
+                                    R$ {reais(item.valor)}
                                 </div>
                                 <div className="mt-0.5 inline-flex items-center gap-1 rounded-full border border-slate-100 bg-slate-50 px-2 py-0.5 text-xs font-extrabold text-slate-700">
-                                    R$ {formatBRL(item.porPeca)}/peça
+                                    R$ {reais(item.porPeca)}/peça
                                 </div>
                             </div>
                         </div>
@@ -230,6 +233,10 @@ function PackageCard({
 }
 
 export default function PacotesPage() {
+    const precos = precosAgora();
+    // Exemplo de economia: 3 pacotes de 40 × 1 de 120, lavar + secar + passar.
+    const PEQUENO = precos.pacotes.lavarSecarPassar[0];
+    const GRANDE = precos.pacotes.lavarSecarPassar[3];
     const waHelp = buildWhatsAppLink({
         phoneE164: LAVEXPRESS.whatsappE164,
         text: "Olá! Quero uma recomendação do melhor pacote para minha rotina. Posso te dizer quantas peças uso por semana?",
@@ -238,7 +245,9 @@ export default function PacotesPage() {
     return (
         <>
             <SiteHeader />
+            <ViradaPrecos />
 
+            <JsonLd dados={ofertasJsonLd(precos)} />
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}
                 <section className="relative pt-32 pb-16 overflow-hidden">
@@ -423,7 +432,9 @@ export default function PacotesPage() {
                                 3 opções claras — para 3 rotinas diferentes
                             </h2>
                             <p className="text-slate-600 leading-relaxed">
-                                Se você não tiver certeza agora, clique em <strong>“Recomendar meu pacote”</strong> e
+                                {precos.aviso}{" "}
+                                {precos.proxima && <a href="#nova-tabela" className="font-bold text-emerald-700 underline">Ver a nova tabela.</a>}{" "}
+                                {precos.contratados} Se você não tiver certeza agora, clique em <strong>“Recomendar meu pacote”</strong> e
                                 a gente te indica o ideal em poucos minutos no WhatsApp.
                             </p>
                         </div>
@@ -433,19 +444,17 @@ export default function PacotesPage() {
                                 title="Lavar + Secar"
                                 profileLine="dia a dia e família"
                                 description="O essencial bem feito: roupas limpas, cheirosas e dobradas. Ideal para manter a semana em ordem sem complicação."
-                                items={PACOTES.lavarSecar}
+                                items={precos.pacotes.lavarSecar}
                                 color="green"
-                                badge="Mais escolhido"
                                 icon={Sparkles}
                             />
 
                             <PackageCard
-                                title="Completo"
+                                title="Lavar + Secar + Passar"
                                 profileLine="quem quer praticidade total"
                                 description="Lavar, secar e passar com padrão consistente. Para quem quer pegar e usar — e não perder tempo com ferro."
-                                items={PACOTES.lavarSecarPassar}
+                                items={precos.pacotes.lavarSecarPassar}
                                 color="blue"
-                                badge="Melhor experiência"
                                 icon={ShieldCheck}
                             />
 
@@ -453,10 +462,23 @@ export default function PacotesPage() {
                                 title="Só Passar"
                                 profileLine="quem lava em casa"
                                 description="Você cuida da lavagem e a gente resolve o mais chato: roupas alinhadas e prontas para usar no dia a dia."
-                                items={PACOTES.passar}
+                                items={precos.pacotes.passar}
                                 color="slate"
                                 icon={Clock}
                             />
+                        </div>
+
+                        <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-600 shadow-sm">
+                            <p>
+                                <strong className="text-slate-900">Condições:</strong> uso em até{" "}
+                                {LAVEXPRESS.regrasPacotes.validadeDias} dias, sem mensalidade. O valor por peça é a média usando todo o pacote.{" "}
+                                {LAVEXPRESS.regrasPacotes.exclusoes} Demais peças: conforme o tipo e a condição. Camisa e calça social: consulte a equipe.
+                            </p>
+                            <p className="mt-3">
+                                <strong className="text-slate-900">Exemplo de economia:</strong> para 120 peças lavadas, secas e passadas em 90 dias,
+                                três pacotes de {PEQUENO.pecas} custam R$ {reais(3 * PEQUENO.valor)} e um de {GRANDE.pecas} custa R$ {reais(GRANDE.valor)}.
+                                Diferença de R$ {reais(3 * PEQUENO.valor - GRANDE.valor)}.
+                            </p>
                         </div>
 
                         {/* CTA final */}
@@ -485,6 +507,8 @@ export default function PacotesPage() {
                         </div>
                     </div>
                 </section>
+                <TabelaAvulsos precos={precos} />
+                <NovaTabela precos={precos.proxima} />
             </main>
 
             <SiteFooter />

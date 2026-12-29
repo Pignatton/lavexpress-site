@@ -27,7 +27,8 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Sobre Nós | Lavexpress Lavanderia",
+    alternates: { canonical: "/sobre" },
+    title: "Sobre nós",
     description:
         "Conheça a Lavexpress: lavanderia em Jardim Camburi, Vitória/ES. Lavamos, secamos e passamos, com atendimento no balcão e orçamento no WhatsApp.",
 };

@@ -6,6 +6,9 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
+import { avulso, reais } from "@/lib/precos";
+import { precosAgora } from "@/lib/precos-agora";
+import { ViradaPrecos } from "@/components/virada-precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -22,13 +25,12 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/servicos/lavagem-de-cortinas" },
   title: "Lavagem de Cortinas em Vitória",
   description:
     "Lavagem de cortinas na Lavexpress, em Jardim Camburi, Vitória (ES). Informe o tipo e o tamanho aproximado e receba o orçamento no WhatsApp.",
 };
 
-// Preços por serviço
-const PRICE_CORTINA = 55; // R$ 55,00 por parte
 
 function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
   return (
@@ -45,11 +47,10 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
   );
 }
 
-function formatBRL(value: number) {
-  return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
 export default function CortinasPage() {
+  const precos = precosAgora();
+  const CORTINA = avulso(precos, "cortina");
+  const CORTINA_DUPLA = avulso(precos, "cortina-dupla");
   const waAgendar = buildWhatsAppLink({
     phoneE164: LAVEXPRESS.whatsappE164,
     text:
@@ -61,10 +62,11 @@ export default function CortinasPage() {
   return (
     <>
       <SiteHeader />
+      <ViradaPrecos />
 
       <main className="min-h-screen bg-slate-50/50">
         {/* CORTINAS (HERO) */}
-        <section className="py-20 md:py-28 bg-slate-50/50">
+        <section className="overflow-x-clip py-20 md:py-28 bg-slate-50/50">
           <div className="container mx-auto px-4 md:px-6 space-y-28">
             {/* ===================== */}
             {/* HERO CORTINAS */}
@@ -84,16 +86,16 @@ export default function CortinasPage() {
 
                   <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-700 shadow-sm">
                     <span className="text-slate-500 font-bold">A partir de</span>
-                    <span className="text-blue-600">R$ {formatBRL(PRICE_CORTINA)}</span>
+                    <span className="text-blue-600">R$ {reais(CORTINA.valor)}</span>
                   </div>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6">
                   Cortinas limpas,{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">
                     sem trabalho para você
                   </span>
-                </h2>
+                </h1>
 
                 <p className="text-lg text-slate-600 leading-relaxed mb-8">
                   Cortina é grande e pesada para lavar em casa. A Lavexpress lava para você,{" "}
@@ -103,6 +105,7 @@ export default function CortinasPage() {
                 <div className="space-y-4 mb-8">
                   {[
                     "Sem ocupar sua máquina nem o seu varal",
+                    `Cortina dupla: R$ ${reais(CORTINA_DUPLA.valor)}. ${precos.aviso}`,
                     "Valor e prazo confirmados antes de fechar",
                     `Coleta e entrega: ${LAVEXPRESS.coletaEntrega.condicao}`,
                   ].map((item) => (
@@ -215,7 +218,7 @@ export default function CortinasPage() {
                 },
                 {
                   q: "Como é calculado o valor?",
-                  a: `Cortinas: a partir de R$ ${formatBRL(PRICE_CORTINA)}. Confirmamos medidas e valor total no WhatsApp antes de fechar.`,
+                  a: `Cortina a partir de R$ ${reais(CORTINA.valor)}; cortina dupla R$ ${reais(CORTINA_DUPLA.valor)}. Confirmamos medidas e valor total no WhatsApp antes de fechar. ${precos.aviso}`,
                 },
               ].map((item) => (
                 <Card key={item.q} className="p-6 rounded-2xl border-slate-100 bg-slate-50/50">
