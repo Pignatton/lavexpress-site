@@ -6,13 +6,13 @@ import { describe, expect, it } from "vitest";
 
 import { calcularTotal } from "@/lib/calcularEstimativa";
 import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
-import { INSTANTES, avulso, faseEm, melhorFaixa, precosDaFase, reais } from "@/lib/precos";
+import { PRECOS, avulso, melhorFaixa, reais } from "@/lib/precos";
 
 /**
- * Tabela 2027, vigência 04/01/2027. `fonte-master-2027.csv` é cópia da fonte
+ * Tabela 2027, única do site desde 29/12/2026. `fonte-master-2027.csv` é cópia da fonte
  * dos catálogos MASTER homologados em 22/12/2026: preço divergente derruba o teste.
  */
-const NOVA = precosDaFase("nova");
+const NOVA = PRECOS;
 const PACOTES = NOVA.pacotes;
 const AVULSOS = NOVA.avulsos;
 const raiz = fileURLToPath(new URL("..", import.meta.url));
@@ -85,11 +85,14 @@ describe("Fonte única", () => {
             });
         expect(achados).toEqual([]);
     });
-    it("vigência declarada e usada nos dados estruturados", () => {
-        expect(NOVA.aviso).toContain("04/01/2027");
-        const ofertas = (ofertasJsonLd(NOVA).itemListElement as { validFrom: string }[]);
-        expect(ofertas).toHaveLength(39);
-        expect(ofertas.every((o) => o.validFrom === INSTANTES.inicio)).toBe(true);
+    it("só existe a tabela 2027, sem anúncio de mudança futura", () => {
+        const ofertas = ofertasJsonLd(NOVA).itemListElement as { price?: number; priceSpecification?: { minPrice: number } }[];
+        const valores = ofertas.map((o) => o.price ?? o.priceSpecification?.minPrice);
+        expect(valores).toHaveLength(39);
+        expect(new Set(valores)).toEqual(new Set(linhas.map((l) => l.valor)));
+        for (const f of ["lib/precos.ts", "lib/ofertas-json-ld.ts", "components/sections/quick-calculator.tsx", "app/pacotes/page.tsx"])
+            expect(readFileSync(join(raiz, f), "utf8")).not.toMatch(/_2026|04\/01\/2027|VALOR_2026|nova tabela/i);
+        expect([NOVA.aviso, NOVA.avisoCurto, NOVA.contratados].join(" ")).not.toMatch(/2026|a partir de|nova/i);
     });
     it("formato dos valores", () => {
         expect(reais(1100)).toBe("1.100");

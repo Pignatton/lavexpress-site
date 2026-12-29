@@ -6,9 +6,7 @@ import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { LAVEXPRESS } from "@/lib/lavexpress";
-import { avulso, reais } from "@/lib/precos";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
+import { PRECOS, avulso, reais } from "@/lib/precos";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
 import {
@@ -56,7 +54,7 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 export default function EdredonsPage() {
-    const precos = precosAgora();
+    const precos = PRECOS;
     const SOLTEIRO = avulso(precos, "edredom-solteiro");
     const CASAL = avulso(precos, "edredom-casal");
     const QUEEN_KING = avulso(precos, "edredom-queen-king");
@@ -75,7 +73,6 @@ export default function EdredonsPage() {
     return (
         <>
             <SiteHeader />
-            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* HERO */}

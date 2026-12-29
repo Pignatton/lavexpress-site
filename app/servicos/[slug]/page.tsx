@@ -7,9 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SERVICES_DETAILS } from "@/lib/catalogo";
-import { avulso, reais, type IdAvulso } from "@/lib/precos";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
+import { PRECOS, avulso, reais, type IdAvulso } from "@/lib/precos";
 import { LAVEXPRESS } from "@/lib/lavexpress";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppLink } from "@/components/whatsapp-link";
@@ -147,7 +145,7 @@ function Stars({ rating = LAVEXPRESS.google.rating }: { rating?: number }) {
 }
 
 export default async function ServicePage({ params }: Props) {
-    const precos = precosAgora();
+    const precos = PRECOS;
     const { slug } = await params;
     const service = SERVICES_DETAILS[slug];
 
@@ -167,7 +165,6 @@ export default async function ServicePage({ params }: Props) {
     return (
         <>
             <SiteHeader />
-            <ViradaPrecos />
 
             <main className="min-h-screen bg-slate-50/50">
                 {/* Hero */}

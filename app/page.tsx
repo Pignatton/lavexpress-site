@@ -12,8 +12,7 @@ import { PackagesValueV2 } from "@/components/sections/packages-value-v2";
 import { SocialProofGoogle } from "@/components/sections/social-proof-google";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { Faq } from "@/components/sections/faq";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
+import { PRECOS } from "@/lib/precos";
 import { SiteFooter } from "@/components/layout/site-footer";
 
 export const metadata: Metadata = {
@@ -23,11 +22,10 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const precos = precosAgora();
+  const precos = PRECOS;
   return (
     <>
       <SiteHeader />
-      <ViradaPrecos />
       <main>
         <Hero />
         <WhyLavexpress />

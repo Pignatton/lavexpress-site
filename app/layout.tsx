@@ -6,9 +6,10 @@ import "./globals.css";
 import { FloatingBubbles } from "@/components/ui/floating-bubbles";
 import { WhatsAppFloatingButton } from "@/components/layout/whatsapp-floating-button";
 import { AttributionBoot } from "@/components/attribution-boot";
+import { AvisoRecesso } from "@/components/layout/aviso-recesso";
 import { SITE_URL } from "@/lib/site-url";
 import { IS_PREVIEW } from "@/lib/ambiente";
-import { precosAgora } from "@/lib/precos-agora";
+import { PRECOS } from "@/lib/precos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { negocioLocalJsonLd } from "@/lib/negocio-json-ld";
 
@@ -65,10 +66,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Toda página é montada no momento da visita, nunca servida de cópia guardada.
- * É o que garante que ninguém receba preço vencido depois da virada de
- * 04/01/2027, 9h: com cópia guardada, uma página pouco visitada mostraria a
- * tabela de 2026 à primeira pessoa que entrasse, mesmo dias depois.
+ * Toda página é montada no momento da visita, nunca servida de cópia guardada:
+ * quem entra recebe sempre a tabela de preços publicada por último.
  */
 export default async function RootLayout({
   children,
@@ -111,9 +110,10 @@ export default async function RootLayout({
             role="status"
             style={{ position: "sticky", top: 0, zIndex: 1000, background: "#B45309", color: "#fff", textAlign: "center", padding: "6px 12px", fontSize: 14, fontWeight: 600 }}
           >
-            AMBIENTE DE TESTE, não publicado. Mostrando a tabela {precosAgora().ano}. Não use para atendimento.
+            AMBIENTE DE TESTE, não publicado. Mostrando a tabela {PRECOS.ano}. Não use para atendimento.
           </div>
         )}
+        <AvisoRecesso />
         <JsonLd dados={negocioLocalJsonLd()} />
         <AttributionBoot />
         <FloatingBubbles />

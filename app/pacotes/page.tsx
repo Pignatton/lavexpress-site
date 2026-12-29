@@ -5,10 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { melhorFaixa, reais, type Pacote } from "@/lib/precos";
-import { precosAgora } from "@/lib/precos-agora";
-import { ViradaPrecos } from "@/components/virada-precos";
-import { NovaTabela } from "@/components/sections/nova-tabela";
+import { PRECOS, melhorFaixa, reais, type Pacote } from "@/lib/precos";
 import { TabelaAvulsos } from "@/components/sections/tabela-avulsos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ofertasJsonLd } from "@/lib/ofertas-json-ld";
@@ -233,7 +230,7 @@ function PackageCard({
 }
 
 export default function PacotesPage() {
-    const precos = precosAgora();
+    const precos = PRECOS;
     // Exemplo de economia: 3 pacotes de 40 × 1 de 120, lavar + secar + passar.
     const PEQUENO = precos.pacotes.lavarSecarPassar[0];
     const GRANDE = precos.pacotes.lavarSecarPassar[3];
@@ -245,7 +242,6 @@ export default function PacotesPage() {
     return (
         <>
             <SiteHeader />
-            <ViradaPrecos />
 
             <JsonLd dados={ofertasJsonLd(precos)} />
             <main className="min-h-screen bg-slate-50/50">
@@ -433,7 +429,6 @@ export default function PacotesPage() {
                             </h2>
                             <p className="text-slate-600 leading-relaxed">
                                 {precos.aviso}{" "}
-                                {precos.proxima && <a href="#nova-tabela" className="font-bold text-emerald-700 underline">Ver a nova tabela.</a>}{" "}
                                 {precos.contratados} Se você não tiver certeza agora, clique em <strong>“Recomendar meu pacote”</strong> e
                                 a gente te indica o ideal em poucos minutos no WhatsApp.
                             </p>
@@ -508,7 +503,6 @@ export default function PacotesPage() {
                     </div>
                 </section>
                 <TabelaAvulsos precos={precos} />
-                <NovaTabela precos={precos.proxima} />
             </main>
 
             <SiteFooter />
